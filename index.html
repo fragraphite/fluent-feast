@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safa Café — Melt in Flavors | Multi Gardens B-17, Islamabad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        banner: ['Fredoka', 'Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        safa: {
+                            bg: '#0d0f12',
+                            card: '#14171c',
+                            elevated: '#1b1f26',
+                            gold: '#f5b800',
+                            amber: '#ffcc00',
+                            crimson: '#d9232e',
+                            border: '#262b34'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Obsidian Charcoal Scrollbars & Animations */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0d0f12; }
+        ::-webkit-scrollbar-thumb { background: #2b303a; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f5b800; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .obsidian-card {
+            background: #14171c;
+            border: 1px solid #262b34;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .obsidian-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.75);
+            border-color: rgba(245, 184, 0, 0.55);
+        }
+        .floating-cart-shadow {
+            box-shadow: 0 16px 38px -6px rgba(0, 0, 0, 0.85);
+        }
+        .category-banner-texture {
+            background: linear-gradient(125deg, #16191f 0%, #1d2129 60%, #14161a 100%);
+            background-image: radial-gradient(rgba(245, 184, 0, 0.08) 1px, transparent 0);
+            background-size: 18px 18px;
+        }
+
+        /* Thermal Receipt Print Styling */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #printReceiptModal, #printReceiptModal * {
+                visibility: visible !important;
+            }
+            #printReceiptModal {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+            }
+            #thermalReceiptSheet {
+                box-shadow: none !important;
+                border: none !important;
+                width: 80mm !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                color: #000000 !important;
+                background: #ffffff !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#0d0f12] text-slate-100 font-sans antialiased selection:bg-[#f5b800] selection:text-black min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- LIVE CUSTOMER ORDER CONFIRMATION NOTIFICATION BANNER (OBSIDIAN/GOLD)  -->
+    <!-- ===================================================================== -->
+    <div id="customerConfirmedAlert" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden w-[94%] max-w-lg rounded-2xl bg-[#1b1f26] border-2 border-[#f5b800] p-4 shadow-2xl">
+        <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-xl bg-[#f5b800] text-black flex items-center justify-center text-xl font-black shrink-0">✓</span>
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-extrabold uppercase">Confirmed by Safa Café</span>
+                        <span id="confirmedAlertOrderId" class="text-xs font-mono font-extrabold text-[#f5b800]">#SAFA-0000</span>
+                    </div>
+                    <p id="confirmedAlertMessage" class="text-xs sm:text-sm font-bold text-white leading-snug">
+                        Your order has been confirmed by Safa Café (051-5203032)!
+                    </p>
+                    <a id="confirmedAlertWaLink" href="https://wa.me/92515203032" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-400 hover:underline pt-0.5">
+                        <span>Message Safa Café on WhatsApp (051-5203032) &rarr;</span>
+                    </a>
+                </div>
+            </div>
+            <button onclick="dismissCustomerConfirmedAlert()" aria-label="Dismiss alert" class="w-7 h-7 rounded-full bg-[#14171c] hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-sm shrink-0">&times;</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. TOP OBSIDIAN HEADER WITH OVERLAPPING CIRCULAR SAFA LOGO BADGE      -->
+    <!-- ===================================================================== -->
+    <header id="mainHeader" class="sticky top-0 z-40 bg-[#0d0f12]/95 backdrop-blur-md text-white border-b border-[#262b34] shadow-lg">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between relative">
+
+            <!-- Left Pills: Delivery/Pickup Location Pill + Phone Pill -->
+            <div class="flex items-center gap-2 sm:gap-3 z-10">
+                <button onclick="openZoneModal()" class="flex items-center gap-2 sm:gap-2.5 bg-[#14171c] hover:bg-[#1b1f26] text-white border border-[#262b34] hover:border-[#f5b800]/60 pl-2.5 pr-3 sm:pl-3.5 sm:pr-4 py-1.5 sm:py-2 rounded-full shadow-sm transition text-left">
+                    <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#f5b800]/15 text-[#f5b800] flex items-center justify-center shrink-0">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </span>
+                    <div class="leading-tight">
+                        <span id="headerOrderTypeLabel" class="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[#f5b800]">DELIVERY</span>
+                        <span id="headerZoneText" class="block text-[11px] sm:text-xs font-extrabold text-white truncate max-w-[105px] sm:max-w-[155px]">B-17 Block B</span>
+                    </div>
+                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <a href="tel:0515203032" class="hidden md:flex items-center gap-2 bg-[#14171c] hover:bg-[#1b1f26] text-white border border-[#262b34] hover:border-[#f5b800]/60 px-4 py-2 rounded-full shadow-sm transition text-xs font-extrabold">
+                    <span class="w-6 h-6 rounded-full bg-[#f5b800]/15 text-[#f5b800] flex items-center justify-center">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                    </span>
+                    <span>051-5203032</span>
+                </a>
+            </div>
+
+            <!-- CENTER OVERLAPPING CIRCULAR SAFA CAFÉ LOGO BADGE (Discreet Staff Portal Gate: 5 Rapid Taps) -->
+            <div class="absolute left-1/2 -translate-x-1/2 top-1.5 sm:top-2 z-20">
+                <button id="brandLogoTrigger" onclick="handleLogoTap()" title="Safa Café — Melt in Flavors" class="w-16 h-16 sm:w-[82px] sm:h-[82px] rounded-full bg-[#14171c] border-[3px] border-[#f5b800] shadow-2xl flex flex-col items-center justify-center p-1.5 hover:scale-105 active:scale-95 transition select-none">
+                    <!-- Custom Red & Golden-Yellow Arabic "صفا" Calligraphy Logo -->
+                    <svg class="w-11 h-11 sm:w-14 sm:h-14" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 52C26 24 52 12 78 18C94 22 104 34 107 47C98 33 83 25 65 25C44 25 29 37 22 52Z" fill="#d9232e"/>
+                        <path d="M25 56C21 74 28 96 47 104C61 110 77 107 88 99C73 103 55 100 45 89C37 80 36 66 43 58C48 53 56 54 59 60C62 66 57 74 50 75C45 76 42 72 44 67C41 72 43 81 51 82C61 83 69 73 67 61C65 49 52 44 41 49C33 52 28 59 25 56Z" fill="#d9232e"/>
+                        <rect x="64" y="34" width="11" height="11" rx="1.5" transform="rotate(32 64 34)" fill="#d9232e"/>
+                        <path d="M36 44L52 36" stroke="#d9232e" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M35 50L47 44" stroke="#d9232e" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M79 44L95 37" stroke="#d9232e" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M51 27L54 32L57 27" stroke="#d9232e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M71 53L73.5 57L76 53" stroke="#d9232e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M71 89C70 72 79 54 94 49C105 46 113 54 111 66C109 83 94 101 73 106C59 109 45 106 37 98C49 102 66 101 80 92C92 84 100 71 99 61C98 55 92 54 87 58C80 64 76 77 75 89H71Z" fill="#f5b800"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Right Controls: Active Order Confirmation Summary Pill + Cart Button (Zero Admin Button here) -->
+            <div class="flex items-center gap-2 sm:gap-3 z-10">
+                <button id="headerOrderSummaryBtn" onclick="openOrderSummaryModal()" class="hidden items-center gap-1.5 px-3 py-2 rounded-full bg-[#1b1f26] hover:bg-[#242933] border border-[#f5b800]/60 text-[#f5b800] text-xs font-extrabold shadow-sm transition">
+                    <span id="headerOrderStatusDot" class="w-2 h-2 rounded-full bg-[#f5b800]"></span>
+                    <span id="headerOrderSummaryLabel">Order #SAFA-0000</span>
+                </button>
+
+                <button onclick="openCartDrawer()" class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black flex items-center justify-center shadow-md transition" aria-label="Open Cart">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="headerCartBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#d9232e] text-white border-2 border-[#0d0f12] text-[10px] font-black items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. CUSTOMER STOREFRONT VIEW (#storefront)                            -->
+    <!-- ===================================================================== -->
+    <main id="storefrontView" class="flex-1 pb-24">
+
+        <!-- A. ROUNDED HERO PROMO BANNER CAROUSEL -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+            <div class="relative overflow-hidden rounded-[26px] sm:rounded-[32px] bg-[#14171c] text-white shadow-2xl border border-[#262b34] min-h-[260px] sm:min-h-[380px] flex items-center">
+                <div id="heroBgLayer" class="absolute inset-0 bg-cover bg-center transition-all duration-700 scale-105 opacity-35"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d0f12] via-[#0d0f12]/65 to-[#0d0f12]/75"></div>
+
+                <button onclick="prevHeroSlide()" aria-label="Previous Banner" class="absolute left-3 sm:left-5 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#1b1f26]/90 hover:bg-[#f5b800] text-white hover:text-black border border-[#2d333f] flex items-center justify-center shadow-lg transition">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button onclick="nextHeroSlide()" aria-label="Next Banner" class="absolute right-3 sm:right-5 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#1b1f26]/90 hover:bg-[#f5b800] text-white hover:text-black border border-[#2d333f] flex items-center justify-center shadow-lg transition">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <div id="heroContent" class="relative z-10 max-w-3xl mx-auto px-12 sm:px-20 py-10 text-center space-y-3 sm:space-y-4"></div>
+                <div id="heroIndicators" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+            </div>
+        </section>
+
+        <!-- B. HORIZONTAL PILL CATEGORY BAR & CENTERED PILL SEARCH BAR -->
+        <section class="sticky top-16 sm:top-[72px] z-30 bg-[#0d0f12]/95 backdrop-blur-md py-4 border-b border-[#262b34]">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3.5">
+                <div id="categoryPillBar" class="flex items-center justify-start md:justify-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-0.5"></div>
+
+                <div class="max-w-md mx-auto">
+                    <div class="flex items-center bg-[#14171c] border border-[#262b34] focus-within:border-[#f5b800] rounded-full p-1.5 shadow-sm">
+                        <span class="w-8 h-8 rounded-full bg-[#1b1f26] text-[#f5b800] flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </span>
+                        <input id="menuSearchInput" type="text" placeholder="Search for Malai Boti, Zinger, Broast, Qashtutta..." class="flex-1 px-3 text-xs sm:text-sm bg-transparent focus:outline-none text-white placeholder-slate-500 font-medium">
+                        <button onclick="clearSearchIfAny()" id="searchActionBtn" aria-label="Search" class="w-8 h-8 rounded-full bg-[#1b1f26] hover:bg-[#f5b800] hover:text-black text-white flex items-center justify-center transition shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. POPULAR ITEMS 4-COLUMN SHOWCASE GRID -->
+        <section id="popularSection" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-7 pb-4 space-y-4">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🔥</span>
+                <div>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-none">Popular Items</h2>
+                    <p class="text-xs text-slate-400 mt-1">Most ordered right now at Safa Café B-17</p>
+                </div>
+            </div>
+
+            <div id="popularItemsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+        </section>
+
+        <!-- D. CATEGORIZED SECTIONS WITH FULL-WIDTH DARK BANNERS & HORIZONTAL CARDS -->
+        <section id="menuSectionsContainer" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-12"></section>
+
+        <!-- E. CLEAN BRANCH & HOURS FOOTER (WITH DISCREET STAFF ACCESS TRIGGER IN SUB-TEXT) -->
+        <footer class="bg-[#14171c] text-white mt-12 border-t border-[#262b34]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-[#f5b800] text-black font-display font-black text-xs">SAFA CAFÉ</span>
+                        <span class="text-[#f5b800] font-bold">Melt in Flavors</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">
+                        Crispy, Yummy &amp; Juicy Food that Melt in Flavors. Family Dine-In, Takeaway &amp; Hot Home Delivery across Multi Gardens B-17, Islamabad.
+                    </p>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 class="font-display font-extrabold text-sm text-[#f5b800] uppercase">Branch &amp; Timings</h3>
+                    <p class="text-slate-200 font-semibold">Mumtaz Plaza, Basement HBL Bank 1 MR 1, Block B, Multi Gardens B-17, Islamabad</p>
+                    <p class="text-slate-400">Daily Timings: <strong class="text-white">11:00 AM – 11:30 PM</strong></p>
+                    <p class="text-slate-400">Order &amp; WhatsApp Hotline: <a href="https://wa.me/92515203032" target="_blank" rel="noopener" class="text-[#f5b800] font-bold underline">051-5203032</a></p>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 class="font-display font-extrabold text-sm text-[#f5b800] uppercase">Vouchers &amp; GST Info</h3>
+                    <p class="text-slate-300">Use <strong class="text-[#f5b800]">SAFA10</strong> for 10% OFF • Use <strong class="text-[#f5b800]">B17FREE</strong> for Free Delivery</p>
+                    <p class="text-slate-500">5% GST applies on Cash/Wallet orders; 15% GST applies on Card payments.</p>
+                    <p class="text-[11px] text-slate-600 pt-2">
+                        <button type="button" onclick="openAdminGate()" class="hover:text-slate-400 transition">Staff Portal</button>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 3. FULL-PAGE TWO-COLUMN CHECKOUT VIEW (OBSIDIAN CHARCOAL)          -->
+    <!-- ===================================================================== -->
+    <section id="checkoutView" class="hidden flex-1 bg-[#0d0f12] py-6 sm:py-10 pb-24">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- LEFT COLUMN (7 Cols): Delivery / Pickup Toggle + Customer Form -->
+                <div class="lg:col-span-7 bg-[#14171c] rounded-3xl border border-[#262b34] p-5 sm:p-7 shadow-xl space-y-6">
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#262b34]">
+                        <div class="flex items-center gap-3.5">
+                            <div id="checkoutModeIcon" class="w-12 h-12 rounded-2xl bg-[#1b1f26] border border-[#2f3642] flex items-center justify-center text-2xl shrink-0">
+                                🛵
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-sm text-slate-300 font-medium">This is a</span>
+                                    <span id="checkoutModeBadge" class="px-3 py-1 rounded-full bg-[#f5b800] text-black text-xs font-extrabold">Delivery Order</span>
+                                </div>
+                                <p id="checkoutModeSubtext" class="text-xs text-slate-400 mt-1">Just a last step, please enter your details:</p>
+                            </div>
+                        </div>
+
+                        <!-- Delivery vs Pickup Switcher -->
+                        <div class="inline-flex p-1 rounded-full bg-[#0d0f12] border border-[#262b34] self-start sm:self-auto">
+                            <button type="button" id="chkToggleDelivery" onclick="setOrderMode('Delivery')" class="px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#f5b800] text-black transition">
+                                Delivery
+                            </button>
+                            <button type="button" id="chkTogglePickup" onclick="setOrderMode('Pickup')" class="px-4 py-1.5 rounded-full text-xs font-extrabold text-slate-400 hover:text-white transition">
+                                Pickup
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pickup Branch Info Box -->
+                    <div id="pickupBranchBox" class="hidden p-4 rounded-2xl bg-[#1b1f26] border border-[#f5b800]/50 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#f5b800]">Pickup Location • Ready in ~20 Mins</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">No Delivery Fee</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-extrabold text-white">Safa Café — Mumtaz Plaza, Basement HBL Bank 1 MR 1, Block B, Multi Gardens B-17, Islamabad</p>
+                    </div>
+
+                    <!-- Customer Details Form -->
+                    <form id="finalCheckoutForm" onsubmit="submitFinalOrder(event)" class="space-y-4">
+                        <div class="grid grid-cols-12 gap-3">
+                            <div class="col-span-4 sm:col-span-3 space-y-1.5">
+                                <label class="block text-xs font-bold text-slate-300">Title</label>
+                                <select id="chkTitle" class="w-full px-3 py-3 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs sm:text-sm font-semibold text-white focus:border-[#f5b800] focus:outline-none">
+                                    <option value="Mr.">Mr.</option>
+                                    <option value="Ms.">Ms.</option>
+                                    <option value="Mrs.">Mrs.</option>
+                                </select>
+                            </div>
+                            <div class="col-span-8 sm:col-span-9 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-bold text-slate-300">Full Name</label>
+                                    <span class="px-2 py-0.5 rounded-full bg-[#d9232e]/20 text-[#ff6b72] text-[10px] font-extrabold">*Required</span>
+                                </div>
+                                <input id="chkFullName" type="text" required placeholder="Full Name" class="w-full px-3.5 py-3 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs sm:text-sm text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-bold text-slate-300">Mobile Number</label>
+                                    <span class="px-2 py-0.5 rounded-full bg-[#d9232e]/20 text-[#ff6b72] text-[10px] font-extrabold">*Required</span>
+                                </div>
+                                <input id="chkPhone" type="tel" required placeholder="03xx-xxxxxxx" class="w-full px-3.5 py-3 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs sm:text-sm text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-slate-300">Alternate Mobile Number</label>
+                                <input id="chkAltPhone" type="tel" placeholder="03xx-xxxxxxx" class="w-full px-3.5 py-3 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs sm:text-sm text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div id="deliveryAddressGroup" class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-bold text-slate-300">Delivery Address</label>
+                                <span class="px-2 py-0.5 rounded-full bg-[#d9232e]/20 text-[#ff6b72] text-[10px] font-extrabold">*Required</span>
+                            </div>
+                            <div class="flex items-stretch rounded-xl border border-[#262b34] focus-within:border-[#f5b800] overflow-hidden bg-[#1b1f26]">
+                                <input id="chkAddress" type="text" required placeholder="Enter your complete address (House #, Street #)" class="flex-1 px-3.5 py-3 text-xs sm:text-sm bg-transparent text-white placeholder-slate-500 focus:outline-none">
+                                <button type="button" onclick="openZoneModal()" id="chkZoneTag" class="px-3.5 bg-[#0d0f12] hover:bg-slate-900 border-l border-[#262b34] text-xs font-extrabold text-[#f5b800] shrink-0">
+                                    B-17 Block B
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div id="landmarkGroup" class="space-y-1.5">
+                                <label class="block text-xs font-bold text-slate-300">Nearest Landmark</label>
+                                <input id="chkLandmark" type="text" placeholder="Any famous place nearby" class="w-full px-3.5 py-3 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs sm:text-sm text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-bold text-slate-300">Email Address</label>
+                                <input id="chkEmail" type="email" placeholder="Enter your email" class="w-full px-3.5 py-3 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs sm:text-sm text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Payment Rail Selector -->
+                        <div class="space-y-2 pt-1">
+                            <label class="block text-xs font-bold text-slate-300">Payment Method</label>
+                            <div class="grid grid-cols-3 gap-2.5 text-xs">
+                                <button type="button" onclick="setPaymentMethod('COD')" data-chkpay="COD" class="chk-pay-btn p-3 rounded-xl border-2 border-[#f5b800] bg-[#1b1f26] text-white font-extrabold text-left">
+                                    <span id="codOptionTitle">Cash on Delivery</span>
+                                    <span class="block text-[10px] font-semibold text-[#f5b800] mt-0.5">5% GST</span>
+                                </button>
+                                <button type="button" onclick="setPaymentMethod('Wallet')" data-chkpay="Wallet" class="chk-pay-btn p-3 rounded-xl border border-[#262b34] bg-[#0d0f12] text-slate-300 font-bold text-left hover:border-slate-600">
+                                    <span>JazzCash / EasyPaisa</span>
+                                    <span class="block text-[10px] font-semibold text-emerald-400 mt-0.5">5% GST</span>
+                                </button>
+                                <button type="button" onclick="setPaymentMethod('Card')" data-chkpay="Card" class="chk-pay-btn p-3 rounded-xl border border-[#262b34] bg-[#0d0f12] text-slate-300 font-bold text-left hover:border-slate-600">
+                                    <span>Credit / Debit Card</span>
+                                    <span class="block text-[10px] font-semibold text-amber-400 mt-0.5">15% GST</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label id="instructionsLabel" class="block text-xs font-bold text-slate-300">Delivery Instructions</label>
+                            <input id="chkInstructions" type="text" placeholder="Delivery or special kitchen instructions" class="w-full px-3.5 py-3 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs sm:text-sm text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT COLUMN (5 Cols): Item Summary + Totals + Voucher + Place Order -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-[#14171c] rounded-3xl border border-[#262b34] p-5 shadow-xl space-y-3">
+                        <h3 class="font-display font-extrabold text-sm text-white">Order Items (<span id="chkItemCount">0</span>)</h3>
+                        <div id="chkItemsList" class="space-y-3 max-h-60 overflow-y-auto pr-1 divide-y divide-[#262b34]"></div>
+                    </div>
+
+                    <div class="bg-[#14171c] rounded-3xl border border-[#262b34] p-5 sm:p-6 shadow-xl space-y-4">
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <div class="flex items-center justify-between text-slate-400">
+                                <span class="flex items-center gap-2 font-medium">🧾 Total</span>
+                                <span id="chkSubtotal" class="font-bold text-white">Rs. 0</span>
+                            </div>
+                            <div id="chkDiscountRow" class="hidden items-center justify-between text-emerald-400 font-semibold">
+                                <span>Voucher Discount</span>
+                                <span id="chkDiscount">-Rs. 0</span>
+                            </div>
+                            <div class="flex items-center justify-between text-slate-400">
+                                <span id="chkTaxLabel" class="font-medium">GST (5%)</span>
+                                <span id="chkTax" class="font-bold text-white">Rs. 0</span>
+                            </div>
+                            <div class="flex items-center justify-between text-slate-400">
+                                <span class="font-medium">Delivery Fee</span>
+                                <span id="chkDeliveryFee" class="font-bold text-white">Rs. 0</span>
+                            </div>
+                            <div class="flex items-center justify-between text-base sm:text-lg font-display font-black text-[#f5b800] pt-3 border-t border-[#262b34]">
+                                <span>Grand Total</span>
+                                <span id="chkGrandTotal">Rs. 0</span>
+                            </div>
+                        </div>
+
+                        <div id="chkDeliveryPromoPill" class="py-2.5 px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold text-center">
+                            🎉 Free Delivery!
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex gap-2">
+                                <input id="chkPromoInput" type="text" placeholder="Enter Voucher / Promo code" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs font-bold uppercase text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                                <button type="button" onclick="applyPromoFromCheckout()" class="px-5 py-2.5 rounded-xl bg-[#1b1f26] hover:bg-[#f5b800] border border-[#2f3642] text-white hover:text-black text-xs font-extrabold transition">
+                                    Apply
+                                </button>
+                            </div>
+                            <p id="chkPromoStatus" class="text-[11px] hidden"></p>
+                        </div>
+
+                        <button type="submit" form="finalCheckoutForm" class="w-full py-4 rounded-2xl bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            <span>Place Order</span>
+                        </button>
+
+                        <button type="button" onclick="showStorefrontView()" class="w-full text-center text-xs font-extrabold text-slate-400 hover:text-[#f5b800] py-1 transition">
+                            &larr; continue to add more items
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FLOATING BOTTOM "FREE DELIVERY! / VIEW CART RS. X ->" PILL BAR     -->
+    <!-- ===================================================================== -->
+    <div id="floatingCartBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 hidden flex-col items-center w-[92%] max-w-sm pointer-events-none">
+        <div id="floatingDeliveryTag" class="pointer-events-auto px-5 py-1 rounded-t-2xl bg-[#1b1f26] text-[#f5b800] text-[11px] font-extrabold border-t border-x border-[#2f3642] shadow">
+            🎉 Free Delivery!
+        </div>
+        <button onclick="openCartDrawer()" class="pointer-events-auto w-full py-3 px-5 rounded-full bg-[#1b1f26] hover:bg-[#f5b800] text-white hover:text-black flex items-center justify-between floating-cart-shadow border border-[#f5b800]/60 transition group">
+            <span id="floatingCartCount" class="w-8 h-8 rounded-full bg-[#f5b800] group-hover:bg-black text-black group-hover:text-[#f5b800] font-display font-black text-xs flex items-center justify-center transition">0</span>
+            <span class="font-display font-extrabold text-sm">View Cart</span>
+            <span class="flex items-center gap-1.5 font-display font-extrabold text-sm">
+                <span id="floatingCartTotal">Rs. 0</span>
+                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. FLOATING WHATSAPP & SCROLL-TO-TOP BUTTONS                          -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-5 right-4 z-30 flex flex-col items-center gap-2.5">
+        <a href="https://wa.me/92515203032?text=Hi%20Safa%20Cafe!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="w-12 h-12 rounded-full bg-[#25D366] hover:scale-105 text-white flex items-center justify-center shadow-xl transition">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        </a>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top" class="w-10 h-10 rounded-full bg-[#1b1f26] hover:bg-[#f5b800] text-white hover:text-black border border-[#2f3642] flex items-center justify-center shadow-lg transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SLIDE-OVER "YOUR CART" DRAWER WITH "POPULAR WITH YOUR ORDER"       -->
+    <!-- ===================================================================== -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-xs">
+        <div class="bg-[#14171c] text-white border-l border-[#262b34] w-full max-w-md h-full flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-[#0d0f12] text-white border-b border-[#262b34] flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5 text-[#f5b800]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <h3 class="font-display font-extrabold text-base sm:text-lg">Your Cart</h3>
+                </div>
+                <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-[#1b1f26] hover:bg-slate-800 text-slate-300 flex items-center justify-center text-lg">&times;</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5 bg-[#0d0f12]">
+                <div id="drawerCartItems" class="space-y-3"></div>
+
+                <button onclick="closeCartDrawer()" class="w-full py-3 rounded-2xl border-2 border-dashed border-[#2f3642] hover:border-[#f5b800] bg-[#14171c] text-xs sm:text-sm font-extrabold text-white hover:text-[#f5b800] transition">
+                    + Add more items
+                </button>
+
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1 h-4 rounded-full bg-[#f5b800]"></span>
+                        <span class="text-sm">🔥</span>
+                        <h4 class="font-display font-extrabold text-sm text-white">Popular with your order</h4>
+                    </div>
+                    <div id="drawerUpsellGrid" class="grid grid-cols-3 gap-2.5"></div>
+                </div>
+            </div>
+
+            <div id="drawerFooter" class="p-4 sm:p-5 bg-[#14171c] border-t border-[#262b34] space-y-3">
+                <div class="p-3.5 rounded-2xl bg-[#1b1f26] border border-[#262b34] flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-200">🧾 Total</span>
+                    <span id="drawerSubtotal" class="font-display font-black text-base sm:text-lg text-[#f5b800]">Rs. 0</span>
+                </div>
+
+                <button onclick="proceedToCheckout()" class="w-full py-3.5 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+                    <span>Checkout</span>
+                    <span>&rarr;</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 7. DELIVERY ZONE & PICKUP SELECTOR MODAL                              -->
+    <!-- ===================================================================== -->
+    <div id="zoneModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+        <div class="bg-[#14171c] text-white border border-[#262b34] rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#f5b800]">Safa Café • Multi Gardens B-17</span>
+                    <h3 class="font-display font-black text-xl text-white">Select Order Type &amp; Area</h3>
+                </div>
+                <button onclick="closeZoneModal()" class="w-8 h-8 rounded-full bg-[#1b1f26] hover:bg-slate-800 flex items-center justify-center text-slate-300 font-bold">&times;</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-full bg-[#0d0f12] border border-[#262b34]">
+                <button id="modalModeDelivery" onclick="setOrderMode('Delivery')" class="py-2 rounded-full text-xs font-extrabold bg-[#f5b800] text-black transition">🛵 Delivery</button>
+                <button id="modalModePickup" onclick="setOrderMode('Pickup')" class="py-2 rounded-full text-xs font-extrabold text-slate-400 hover:text-white transition">🛍️ Pickup</button>
+            </div>
+
+            <div id="modalZoneBody" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+
+            <button onclick="closeZoneModal()" class="w-full py-3.5 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-sm transition">
+                Confirm &amp; Browse Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 8. PRODUCT CUSTOMIZATION MODAL                                        -->
+    <!-- ===================================================================== -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+        <div class="bg-[#14171c] text-white border border-[#262b34] rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-5 sm:p-6 bg-[#0d0f12] text-white border-b border-[#262b34] flex items-start justify-between gap-4">
+                <div>
+                    <span id="pModalCat" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-[#f5b800] text-black">PIZZA</span>
+                    <h3 id="pModalName" class="font-display font-black text-xl sm:text-2xl mt-1.5">Malai Boti</h3>
+                    <p id="pModalDesc" class="text-xs text-slate-400 mt-1">Creamy malai boti chunks, onions, capsicum &amp; mozzarella.</p>
+                </div>
+                <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-[#1b1f26] hover:bg-slate-800 text-slate-300 flex items-center justify-center shrink-0">&times;</button>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1 bg-[#14171c]">
+                <div id="pModalVariantsWrap" class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Choose Size / Portion</label>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f5b800]/20 text-[#f5b800]">Required</span>
+                    </div>
+                    <div id="pModalVariantsGrid" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <div id="pModalFlavorsWrap" class="hidden space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Select Flavor</label>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f5b800]/20 text-[#f5b800]">Required</span>
+                    </div>
+                    <div id="pModalFlavorsGrid" class="grid grid-cols-3 gap-2"></div>
+                </div>
+
+                <div id="pModalCrustWrap" class="hidden space-y-2">
+                    <label class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Crust Option</label>
+                    <div id="pModalCrustGrid" class="grid grid-cols-3 gap-2"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Extras &amp; Dips</label>
+                    <div id="pModalAddonsList" class="space-y-2"></div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Special Instructions</label>
+                    <input id="pModalNote" type="text" placeholder="e.g., Extra spicy, garlic dip on side..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#1b1f26] border border-[#262b34] text-xs text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-5 bg-[#0d0f12] border-t border-[#262b34] flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 bg-[#1b1f26] border border-[#262b34] rounded-full px-3 py-1.5">
+                    <button type="button" onclick="updateProductModalQty(-1)" class="w-7 h-7 rounded-full bg-[#14171c] hover:bg-[#f5b800] hover:text-black font-black text-sm transition">-</button>
+                    <span id="pModalQty" class="font-display font-extrabold text-sm w-5 text-center">1</span>
+                    <button type="button" onclick="updateProductModalQty(1)" class="w-7 h-7 rounded-full bg-[#14171c] hover:bg-[#f5b800] hover:text-black font-black text-sm transition">+</button>
+                </div>
+                <button type="button" onclick="addProductFromModal()" class="flex-1 py-3.5 px-5 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-sm flex items-center justify-between shadow-md transition">
+                    <span>Add to Cart</span>
+                    <span id="pModalPrice">Rs. 650</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 9. CLEAN ORDER CONFIRMATION SUMMARY MODAL (NO TRACKING TIMELINE)     -->
+    <!-- ===================================================================== -->
+    <div id="orderSummaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+        <div class="bg-[#14171c] text-white border border-[#262b34] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#262b34]">
+                <div>
+                    <span id="sumStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-500/20 text-[#f5b800] border border-amber-500/30">Received • Awaiting Confirmation</span>
+                    <h3 class="font-display font-black text-2xl text-white mt-1.5">Order <span id="sumOrderId" class="text-[#f5b800]">#SAFA-1024</span></h3>
+                    <p id="sumMeta" class="text-xs text-slate-400 mt-0.5">Delivery • Multi Gardens B-17</p>
+                </div>
+                <button onclick="closeOrderSummaryModal()" class="w-8 h-8 rounded-full bg-[#1b1f26] hover:bg-slate-800 text-slate-300 flex items-center justify-center font-bold">&times;</button>
+            </div>
+
+            <div id="sumConfirmationNotice" class="p-3.5 rounded-2xl bg-[#1b1f26] border border-[#262b34] text-xs text-slate-300 leading-relaxed">
+                Thank you for ordering from <strong class="text-white">Safa Café</strong>. Your order details have been sent to our kitchen. Once confirmed by Safa Café (051-5203032), you will receive an immediate confirmation alert here.
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#0d0f12] border border-[#262b34] space-y-2 text-xs">
+                <div class="flex justify-between font-extrabold text-white pb-1.5 border-b border-[#262b34]">
+                    <span>Order Summary</span>
+                    <span id="sumPayTag" class="text-[#f5b800]">COD (5% GST)</span>
+                </div>
+                <div id="sumItemsList" class="space-y-1 text-slate-300"></div>
+                <div class="flex justify-between font-display font-black text-sm text-[#f5b800] pt-2 border-t border-[#262b34]">
+                    <span>Grand Total</span>
+                    <span id="sumGrandTotal">Rs. 0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <a id="sumWhatsAppBtn" href="https://wa.me/92515203032" target="_blank" rel="noopener" class="flex-1 py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-display font-extrabold text-xs text-center transition">
+                    WhatsApp Safa Café (051-5203032)
+                </a>
+                <button onclick="closeOrderSummaryModal()" class="flex-1 py-3 px-4 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-xs transition">
+                    Continue Browsing
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 10. HIDDEN STAFF PIN LOCK MODAL (#admin-portal GATE)                  -->
+    <!-- ===================================================================== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="bg-[#14171c] border border-[#262b34] text-white rounded-3xl max-w-sm w-full p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-3 rounded-full bg-[#d9232e]"></span>
+                    <h3 class="font-display font-extrabold text-lg">Safa Café Staff Portal</h3>
+                </div>
+                <button onclick="closeAdminLogin()" class="w-8 h-8 rounded-full bg-[#1b1f26] hover:bg-slate-800 flex items-center justify-center text-slate-400">&times;</button>
+            </div>
+            <p class="text-xs text-slate-400">Restricted to authorized Safa Café staff. Enter your 4-digit Staff PIN to access <code class="text-[#f5b800]">#admin-portal</code>.</p>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="••••" class="w-full px-4 py-3 rounded-2xl bg-[#0d0f12] border border-[#262b34] focus:border-[#f5b800] focus:outline-none text-center font-display font-black text-xl tracking-[0.45em] text-[#f5b800]">
+                <p id="adminPinError" class="hidden text-xs text-[#ff6b72] font-bold text-center">Invalid Staff PIN. Access denied.</p>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-sm transition">
+                    Unlock Admin Portal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 11. SEPARATE STAFF & ADMIN PORTAL VIEW (#admin-portal)               -->
+    <!-- ===================================================================== -->
+    <section id="adminPortalView" class="hidden flex-1 bg-[#0d0f12] text-white py-8 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+            <!-- Admin Top Bar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#262b34]">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-[#f5b800] text-black font-display font-black flex items-center justify-center text-base">SC</div>
+                    <div>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <h2 class="font-display font-black text-xl sm:text-2xl">Safa Café Admin Portal</h2>
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#1b1f26] border border-[#262b34] text-[11px] font-mono text-[#f5b800]">#admin-portal</span>
+                            <span id="adminUnreadBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-[#d9232e] text-white text-xs font-extrabold animate-pulse">
+                                🔔 <span id="adminUnreadCount">0</span> New Order
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400">Confirm orders, send WhatsApp confirmations, print receipts, and manage categories &amp; products.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="playOrderChime()" class="px-3.5 py-2.5 rounded-xl bg-[#14171c] hover:bg-[#1b1f26] border border-[#262b34] text-xs font-bold text-slate-200 transition">
+                        🔊 Alert Sound
+                    </button>
+                    <button onclick="openPinChangePrompt()" class="px-3.5 py-2.5 rounded-xl bg-[#14171c] hover:bg-[#1b1f26] border border-[#262b34] text-xs font-bold text-slate-200 transition">
+                        🔑 Change PIN
+                    </button>
+                    <button onclick="lockAndExitAdminPortal()" class="px-4 py-2.5 rounded-xl bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-xs sm:text-sm transition">
+                        Lock &amp; Back to Storefront
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Incoming Order Alert Banner -->
+            <div id="adminLiveAlertBanner" class="hidden p-4 rounded-2xl bg-[#d9232e]/15 border-2 border-[#d9232e] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🔔</span>
+                    <div>
+                        <h4 class="font-display font-extrabold text-sm sm:text-base text-white">New Order Received!</h4>
+                        <p id="adminAlertDetail" class="text-xs text-slate-200"></p>
+                    </div>
+                </div>
+                <button onclick="acknowledgeOrderAlerts()" class="px-4 py-2 rounded-xl bg-[#d9232e] hover:bg-red-700 text-white text-xs font-extrabold shrink-0">
+                    Dismiss Alert
+                </button>
+            </div>
+
+            <!-- Admin Main Grid: Left (Received Orders with Confirm, WhatsApp & Print Receipt) | Right (Categories & Full Product CRUD) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- LEFT: RECEIVED ORDERS QUEUE (5 Cols) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-extrabold text-lg text-[#f5b800]">Received Orders</h3>
+                        <span id="adminTotalOrdersPill" class="px-3 py-1 rounded-full bg-[#14171c] border border-[#262b34] text-xs font-bold text-slate-300">0 Orders</span>
+                    </div>
+
+                    <div id="adminOrdersContainer" class="space-y-3.5 max-h-[760px] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- RIGHT: CATEGORY MANAGER + ADD/EDIT PRODUCTS (7 Cols) -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Add / Manage Categories -->
+                    <div class="rounded-3xl bg-[#14171c] border border-[#262b34] p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-extrabold text-base text-[#f5b800]">Menu Categories</h3>
+                            <span id="adminCategoryCount" class="text-xs text-slate-400">0 Categories</span>
+                        </div>
+
+                        <form onsubmit="adminAddCategory(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                            <input id="adminNewCatName" type="text" required placeholder="New category name *" class="px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                            <input id="adminNewCatBanner" type="text" placeholder="Banner title (optional)" class="px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                            <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-xs transition">
+                                + Add Category
+                            </button>
+                        </form>
+
+                        <div id="adminCategoryChips" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+
+                    <!-- Add New Product Form (With File Upload + Image URL + Popular Flag) -->
+                    <div class="rounded-3xl bg-[#14171c] border border-[#262b34] p-5 space-y-4">
+                        <h3 class="font-display font-extrabold text-base text-[#f5b800]">+ Add New Product</h3>
+                        <form onsubmit="adminAddProduct(event)" class="space-y-3 text-xs">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="sm:col-span-1">
+                                    <label class="block font-bold text-slate-300 mb-1">Dish Name *</label>
+                                    <input id="adminProdName" type="text" required placeholder="e.g., Crown Crust Feast" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-300 mb-1">Category *</label>
+                                    <select id="adminProdCategory" class="w-full px-3 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white focus:border-[#f5b800] focus:outline-none"></select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-300 mb-1">Price (Rs.) *</label>
+                                    <input id="adminProdPrice" type="number" required min="10" placeholder="850" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">Description</label>
+                                <input id="adminProdDesc" type="text" placeholder="Short appetizing description for customers" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                            </div>
+
+                            <!-- Cover Picture Upload + URL -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center p-3 rounded-2xl bg-[#0d0f12] border border-[#262b34]">
+                                <div class="space-y-1">
+                                    <label class="block font-bold text-slate-300">Upload Cover Pic</label>
+                                    <input id="adminProdFile" type="file" accept="image/*" onchange="handleNewProductFileUpload(this)" class="w-full text-[11px] text-slate-400 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#1b1f26] file:text-[#f5b800] hover:file:bg-slate-800">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block font-bold text-slate-300">Or Paste Cover Image URL</label>
+                                    <input id="adminProdImgUrl" type="text" oninput="handleNewProductUrlInput(this.value)" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#14171c] border border-[#262b34] text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-4 pt-1">
+                                <div class="flex items-center gap-3">
+                                    <img id="adminNewProdPreview" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=200&q=80" alt="Preview" class="w-12 h-12 rounded-xl object-cover border border-[#262b34]">
+                                    <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                                        <input id="adminProdPopular" type="checkbox" class="accent-[#f5b800] w-4 h-4">
+                                        <span>Feature in Popular Items</span>
+                                    </label>
+                                </div>
+                                <button type="submit" class="py-3 px-6 rounded-xl bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-xs uppercase tracking-wider transition shrink-0">
+                                    Save New Product
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Full Edit Catalog for BOTH New & Old Products -->
+                    <div class="rounded-3xl bg-[#14171c] border border-[#262b34] p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display font-extrabold text-base text-white">Manage All Products (<span id="adminCatalogCount">0</span>)</h3>
+                                <p class="text-[11px] text-slate-400">Edit price, stock, or click <strong class="text-[#f5b800]">Edit / Cover Pic</strong> on any existing or new dish.</p>
+                            </div>
+                            <input id="adminCatalogSearch" type="text" placeholder="Search dishes..." class="px-3.5 py-2 rounded-xl bg-[#0d0f12] border border-[#262b34] text-xs text-white placeholder-slate-500 focus:border-[#f5b800] focus:outline-none">
+                        </div>
+
+                        <div class="max-h-[420px] overflow-y-auto overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead class="sticky top-0 bg-[#1b1f26] text-slate-300">
+                                    <tr>
+                                        <th class="p-2.5 rounded-tl-lg">Dish</th>
+                                        <th class="p-2.5">Category</th>
+                                        <th class="p-2.5">Price (Rs.)</th>
+                                        <th class="p-2.5">Stock</th>
+                                        <th class="p-2.5 rounded-tr-lg text-right">Modify</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminCatalogTable" class="divide-y divide-[#262b34]"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 12. FULL PRODUCT EDITOR MODAL (FOR ANY NEW OR OLD PRODUCT)            -->
+    <!-- ===================================================================== -->
+    <div id="editProductModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xs p-4">
+        <div class="bg-[#14171c] text-white border border-[#262b34] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-[#262b34]">
+                <h3 class="font-display font-extrabold text-lg text-[#f5b800]">Edit Product &amp; Cover Picture</h3>
+                <button onclick="closeEditProductModal()" class="w-8 h-8 rounded-full bg-[#1b1f26] hover:bg-slate-800 text-slate-300">&times;</button>
+            </div>
+
+            <form onsubmit="saveEditedProduct(event)" class="space-y-3.5 text-xs">
+                <input type="hidden" id="editProdId">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Product Name *</label>
+                        <input id="editProdName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white focus:border-[#f5b800] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Category *</label>
+                        <select id="editProdCategory" class="w-full px-3 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white focus:border-[#f5b800] focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Base Price (Rs.) *</label>
+                        <input id="editProdPrice" type="number" required min="10" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white focus:border-[#f5b800] focus:outline-none">
+                    </div>
+                    <div class="flex items-end pb-1">
+                        <label class="flex items-center gap-2 text-slate-200 font-bold cursor-pointer">
+                            <input id="editProdPopular" type="checkbox" class="accent-[#f5b800] w-4 h-4">
+                            <span>Popular Item Badge</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Description</label>
+                    <textarea id="editProdDesc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] text-white focus:border-[#f5b800] focus:outline-none"></textarea>
+                </div>
+
+                <!-- Cover Image Upload + URL for Old or New Product -->
+                <div class="p-3.5 rounded-2xl bg-[#0d0f12] border border-[#262b34] space-y-3">
+                    <div class="flex items-center gap-3.5">
+                        <img id="editProdPreviewImg" src="" alt="Cover Preview" class="w-16 h-16 rounded-xl object-cover border border-[#2f3642] shrink-0">
+                        <div class="flex-1 space-y-1.5">
+                            <label class="block font-bold text-[#f5b800]">Change Cover Picture (Upload File)</label>
+                            <input type="file" accept="image/*" onchange="handleEditProductFileUpload(this)" class="w-full text-[11px] text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-bold file:bg-[#1b1f26] file:text-[#f5b800]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Or Image URL</label>
+                        <input id="editProdImgUrl" type="text" oninput="document.getElementById('editProdPreviewImg').src = this.value || defaultFoodImg" class="w-full px-3 py-2 rounded-xl bg-[#14171c] border border-[#262b34] text-white focus:border-[#f5b800] focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2">
+                    <button type="button" onclick="deleteEditedProduct()" class="px-4 py-2.5 rounded-xl bg-[#d9232e]/20 hover:bg-[#d9232e] text-[#ff6b72] hover:text-white font-bold transition">
+                        Delete Dish
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeEditProductModal()" class="px-4 py-2.5 rounded-xl bg-[#1b1f26] text-slate-300 font-bold">Cancel</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold transition">
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 13. THERMAL RECEIPT PRINT MODAL (@media print READY)                  -->
+    <!-- ===================================================================== -->
+    <div id="printReceiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xs p-4">
+        <div class="w-full max-w-sm space-y-4">
+            <div id="thermalReceiptSheet" class="bg-white text-black rounded-2xl p-6 shadow-2xl font-mono text-xs space-y-4">
+                <div class="text-center border-b border-dashed border-neutral-400 pb-3 space-y-1">
+                    <h3 class="font-display font-black text-lg tracking-tight uppercase">SAFA CAFÉ</h3>
+                    <p class="text-[11px] font-bold">Melt in Flavors</p>
+                    <p class="text-[10px] text-neutral-600">Mumtaz Plaza, Block B, Multi Gardens B-17, Islamabad</p>
+                    <p class="text-[10px] text-neutral-600">Tel / WhatsApp: 051-5203032</p>
+                </div>
+
+                <div class="space-y-1 text-[11px] border-b border-dashed border-neutral-400 pb-3">
+                    <div class="flex justify-between"><span>Order #:</span><strong id="rcptOrderId">#SAFA-0000</strong></div>
+                    <div class="flex justify-between"><span>Time:</span><span id="rcptTime">--:--</span></div>
+                    <div class="flex justify-between"><span>Mode:</span><strong id="rcptMode">Delivery</strong></div>
+                    <div class="flex justify-between"><span>Status:</span><strong id="rcptStatus">CONFIRMED</strong></div>
+                    <div class="pt-1"><span>Customer:</span> <strong id="rcptCustomer">Guest</strong> (<span id="rcptPhone">-</span>)</div>
+                    <div id="rcptAddressLine" class="text-[10px] text-neutral-700"></div>
+                </div>
+
+                <div id="rcptItems" class="space-y-1.5 border-b border-dashed border-neutral-400 pb-3 text-[11px]"></div>
+
+                <div class="space-y-1 text-[11px]">
+                    <div class="flex justify-between"><span>Subtotal:</span><span id="rcptSubtotal">Rs. 0</span></div>
+                    <div id="rcptDiscountRow" class="flex justify-between text-neutral-700"><span>Discount:</span><span id="rcptDiscount">-Rs. 0</span></div>
+                    <div class="flex justify-between"><span>GST:</span><span id="rcptTax">Rs. 0</span></div>
+                    <div class="flex justify-between"><span>Delivery Fee:</span><span id="rcptDelivery">Rs. 0</span></div>
+                    <div class="flex justify-between font-black text-sm pt-1.5 border-t border-black">
+                        <span>TOTAL PAID:</span>
+                        <span id="rcptTotal">Rs. 0</span>
+                    </div>
+                    <div class="flex justify-between text-[10px] pt-1"><span>Payment:</span><span id="rcptPayment">COD</span></div>
+                </div>
+
+                <div class="text-center border-t border-dashed border-neutral-400 pt-3 text-[10px] text-neutral-600">
+                    <p>Thank you for dining with Safa Café!</p>
+                    <p>11:00 AM – 11:30 PM • Multi Gardens B-17</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 no-print">
+                <button onclick="window.print()" class="flex-1 py-3 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black font-display font-extrabold text-xs shadow-lg transition">
+                    🖨️ Print Receipt
+                </button>
+                <button onclick="closePrintReceiptModal()" class="px-5 py-3 rounded-full bg-[#1b1f26] hover:bg-slate-800 text-white border border-[#262b34] font-display font-extrabold text-xs transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Banner -->
+    <div id="toastBanner" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-2.5 rounded-full bg-[#1b1f26] text-white border border-[#f5b800] text-xs font-extrabold shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-[#f5b800]"></span>
+        <span id="toastText">Updated</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. PERSISTENT STATE & FULL SAFA CAFÉ MENU CATALOG
+        // =========================================================================
+        const SAFA_WHATSAPP = '92515203032';
+        const SAFA_PHONE_DISPLAY = '051-5203032';
+        const PIN_STORAGE_KEY = 'safa_cafe_staff_pin_v1';
+        const STORAGE_KEYS = {
+            CATEGORIES: 'safa_cafe_categories_v3',
+            PRODUCTS: 'safa_cafe_products_v3',
+            ORDERS: 'safa_cafe_orders_v3',
+            LAST_CUSTOMER_ORDER_ID: 'safa_cafe_last_order_id_v3',
+            CONFIRMED_SIGNAL: 'safa_cafe_confirmed_signal_v3'
+        };
+
+        const defaultFoodImg = 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80';
+        const foodVisuals = {
+            pizza: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80',
+            pizza2: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80',
+            burger: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80',
+            broast: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=500&q=80',
+            biryani: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80',
+            curry: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80',
+            fries: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80',
+            pasta: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=500&q=80',
+            dessert: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80',
+            shake: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80'
+        };
+
+        const defaultCategories = [
+            { id: 'cat-sig-pizza', name: 'Safa Signatures', bannerTitle: 'SAFA SIGNATURES', bannerImg: foodVisuals.pizza },
+            { id: 'cat-sup-pizza', name: 'Supreme Delights', bannerTitle: 'SUPREME DELIGHTS', bannerImg: foodVisuals.pizza2 },
+            { id: 'cat-cls-pizza', name: 'Classic Pizza', bannerTitle: 'CLASSIC PIZZA', bannerImg: foodVisuals.pizza },
+            { id: 'cat-burgers', name: 'Burgers', bannerTitle: 'BURGERS & GRILLS', bannerImg: foodVisuals.burger },
+            { id: 'cat-broast', name: 'Broast & Biryani', bannerTitle: 'BROAST & BIRYANI', bannerImg: foodVisuals.biryani },
+            { id: 'cat-curries', name: 'Curries', bannerTitle: 'DESI CURRIES', bannerImg: foodVisuals.curry },
+            { id: 'cat-snacks', name: 'Snacks & Sides', bannerTitle: 'SNACKS & SIDES', bannerImg: foodVisuals.fries },
+            { id: 'cat-deals', name: 'Value Meals', bannerTitle: 'VALUE MEALS', bannerImg: foodVisuals.burger },
+            { id: 'cat-desserts', name: 'Desserts & Chat', bannerTitle: 'QASHTUTTA & CHAT', bannerImg: foodVisuals.dessert },
+            { id: 'cat-shakes', name: 'Shakes & Juices', bannerTitle: 'SHAKES & JUICES', bannerImg: foodVisuals.shake }
+        ];
+
+        const pizzaVariants = [
+            { name: 'Small (6")', price: 650 },
+            { name: 'Medium (10")', price: 1150 },
+            { name: 'Large (13")', price: 1750 },
+            { name: 'Family XL (16")', price: 2450 }
+        ];
+
+        const defaultProducts = [
+            { id: 'p-1', name: 'Malai Boti', category: 'Safa Signatures', price: 650, popular: true, inStock: true, isPizza: true, img: foodVisuals.pizza, desc: 'Tender creamy malai boti chunks, onions, capsicum & rich mozzarella.', variants: pizzaVariants },
+            { id: 'p-2', name: 'Double Cheese Melt', category: 'Safa Signatures', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza2, desc: 'Double layer of stretchy mozzarella and cheddar baked with herb butter.', variants: pizzaVariants },
+            { id: 'p-3', name: 'Tex-Mex', category: 'Safa Signatures', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza, desc: 'Zesty Mexican spiced chicken, jalapeños, sweet corn & black olives.', variants: pizzaVariants },
+            { id: 'p-4', name: 'Spicy Ranch', category: 'Safa Signatures', price: 650, popular: true, inStock: true, isPizza: true, img: foodVisuals.pizza2, desc: 'Fiery seasoned chicken, jalapeños, onions & house-made ranch swirl.', variants: pizzaVariants },
+            { id: 'p-5', name: 'Creamy Tikka', category: 'Safa Signatures', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza, desc: 'Smoky chicken tikka paired with velvety cream sauce and melted cheese.', variants: pizzaVariants },
+
+            { id: 'p-6', name: 'Chicken Dynamite', category: 'Supreme Delights', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza2, desc: 'Crispy dynamite-glazed chicken bites, spring onions & spicy mayo drizzle.', variants: pizzaVariants },
+            { id: 'p-7', name: 'BBQ Delight', category: 'Supreme Delights', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza, desc: 'Chargrilled BBQ chicken, smoky glaze, red onions & golden mozzarella.', variants: pizzaVariants },
+            { id: 'p-8', name: 'Arabian Ranch', category: 'Supreme Delights', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza2, desc: 'Middle-Eastern spiced shawarma chicken, olives & garlic ranch.', variants: pizzaVariants },
+            { id: 'p-9', name: 'Bihari Kabab', category: 'Supreme Delights', price: 650, popular: true, inStock: true, isPizza: true, img: foodVisuals.pizza, desc: 'Desi smoky Bihari kabab strips, ginger juliennes & green chilies.', variants: pizzaVariants },
+
+            { id: 'p-10', name: 'Chicken Fajita', category: 'Classic Pizza', price: 650, popular: true, inStock: true, isPizza: true, img: foodVisuals.pizza2, desc: 'Marinated fajita chicken, sautéed capsicum, onions & signature sauce.', variants: pizzaVariants },
+            { id: 'p-11', name: 'Pepperoni & Chicken', category: 'Classic Pizza', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza, desc: 'Halal chicken pepperoni slices paired with seasoned chicken chunks.', variants: pizzaVariants },
+            { id: 'p-12', name: 'Chicken Tikka', category: 'Classic Pizza', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza2, desc: 'Classic Pakistani spiced chicken tikka, onions & bubbling mozzarella.', variants: pizzaVariants },
+            { id: 'p-13', name: 'Euro Smoked', category: 'Classic Pizza', price: 650, popular: false, inStock: true, isPizza: true, img: foodVisuals.pizza, desc: 'Smoked chicken sausages, mushrooms, black olives & oregano.', variants: pizzaVariants },
+
+            { id: 'p-14', name: 'Zinger Burger', category: 'Burgers', price: 520, popular: true, inStock: true, img: foodVisuals.burger, desc: 'Classic crispy spicy chicken zinger with iceberg lettuce & creamy burger sauce.' },
+            { id: 'p-15', name: 'Zinger Cheese Burger', category: 'Burgers', price: 570, popular: false, inStock: true, img: foodVisuals.burger, desc: 'Crunchy golden zinger fillet layered with melted cheddar slice & mayo.' },
+            { id: 'p-16', name: 'Cowboy Burger', category: 'Burgers', price: 650, popular: false, inStock: true, img: foodVisuals.burger, desc: 'Loaded crispy fillet topped with smoky BBQ sauce, onion rings & jalapeños.' },
+            { id: 'p-17', name: 'Mexican BBQ Burger', category: 'Burgers', price: 650, popular: false, inStock: true, img: foodVisuals.burger, desc: 'Fiery Mexican salsa, smoky BBQ glaze, crunchy lettuce & juicy fillet.' },
+            { id: 'p-18', name: 'Chicken Crispy Sandwich', category: 'Burgers', price: 600, popular: false, inStock: true, img: foodVisuals.burger, desc: 'Triple-decker toasted club sandwich with crispy chicken, egg, cheese & fries.' },
+            { id: 'p-19', name: 'Chicken Cheese Grill', category: 'Burgers', price: 600, popular: false, inStock: true, img: foodVisuals.burger, desc: 'Chargrilled herb chicken breast glazed with melted cheddar and garlic aioli.' },
+            { id: 'p-20', name: 'Smokehouse Burger', category: 'Burgers', price: 600, popular: false, inStock: true, img: foodVisuals.burger, desc: 'Rich hickory-smoked sauce, caramelized onions, cheese & crispy thigh fillet.' },
+
+            { id: 'p-21', name: 'Quarter Crunch Broast', category: 'Broast & Biryani', price: 550, popular: true, inStock: true, img: foodVisuals.broast, desc: '2 Pcs golden extra-crispy Crunch Broast served hot with signature garlic sauce.', variants: [{ name: 'Quarter Bucket (2 Pcs)', price: 550 }, { name: 'Quarter Bucket Deal', price: 750 }, { name: 'Family Bucket (8 Pcs)', price: 1850 }, { name: 'Family Bucket Deal', price: 2200 }] },
+            { id: 'p-22', name: 'Lahore Broast', category: 'Broast & Biryani', price: 400, popular: false, inStock: true, img: foodVisuals.broast, desc: 'Authentic Lahori spiced broast pressure-fried to golden juiciness.', variants: [{ name: 'Leg Piece', price: 400 }, { name: 'Chest Piece', price: 450 }, { name: 'Full Broast', price: 1650 }] },
+            { id: 'p-23', name: 'Broasted Biryani', category: 'Broast & Biryani', price: 700, popular: true, inStock: true, img: foodVisuals.biryani, desc: 'Fragrant chatkhara biryani rice crowned with crispy broasted chicken & mint raita.', variants: [{ name: 'Quarter Leg Biryani', price: 700 }, { name: 'Quarter Chest Biryani', price: 750 }, { name: 'Family Pack Biryani', price: 1750 }] },
+            { id: 'p-24', name: 'Chatkhara Biryani', category: 'Broast & Biryani', price: 450, popular: false, inStock: true, img: foodVisuals.biryani, desc: 'Spiced basmati chicken biryani served with cooling mint raita.', variants: [{ name: 'Regular Plate', price: 450 }, { name: 'With Shami Kabab', price: 510 }] },
+            { id: 'p-25', name: 'Biryani Rice & Kabab', category: 'Broast & Biryani', price: 270, popular: false, inStock: true, img: foodVisuals.biryani, desc: 'Aromatic masala biryani rice & traditional kabab sides.', variants: [{ name: 'Biryani Rice', price: 270 }, { name: 'Rice + Shami Kabab', price: 370 }] },
+
+            { id: 'p-26', name: 'Chicken Makhani', category: 'Curries', price: 450, popular: false, inStock: true, img: foodVisuals.curry, desc: 'Velvety tomato & butter gravy simmered with boneless chicken & cream.', variants: [{ name: 'Single Plate', price: 450 }, { name: 'Half Karahi', price: 850 }, { name: 'Full Karahi', price: 1700 }] },
+            { id: 'p-27', name: 'Mazedar Haleem', category: 'Curries', price: 300, popular: false, inStock: true, img: foodVisuals.curry, desc: 'Slow-cooked shredded chicken & lentils garnished with ginger, lemon & fried onions.', variants: [{ name: 'Single Bowl', price: 300 }, { name: 'Family Pack', price: 750 }] },
+            { id: 'p-28', name: 'Shahi Daal', category: 'Curries', price: 250, popular: false, inStock: true, img: foodVisuals.curry, desc: 'Royal lentils tempered with desi ghee and roasted garlic.', variants: [{ name: 'Single Bowl', price: 250 }, { name: 'Family Pack', price: 500 }] },
+
+            { id: 'p-29', name: 'Crispy Loaded Fries', category: 'Snacks & Sides', price: 750, popular: true, inStock: true, img: foodVisuals.fries, desc: 'Golden fries piled with popcorn chicken, melted cheese sauce, jalapeños & ranch.' },
+            { id: 'p-30', name: 'BBQ Loaded Fries', category: 'Snacks & Sides', price: 750, popular: false, inStock: true, img: foodVisuals.fries, desc: 'Crispy fries topped with smoky BBQ chicken chunks, cheese & garlic mayo.' },
+            { id: 'p-31', name: 'Mac N Cheese Pasta', category: 'Snacks & Sides', price: 750, popular: false, inStock: true, img: foodVisuals.pasta, desc: 'Oven-baked macaroni drenched in rich three-cheese cream sauce.' },
+            { id: 'p-32', name: 'Chicken BBQ Salad', category: 'Snacks & Sides', price: 750, popular: false, inStock: true, img: foodVisuals.fries, desc: 'Crisp garden greens tossed with smoky BBQ chicken strips & house dressing.' },
+            { id: 'p-33', name: 'Hot Wings', category: 'Snacks & Sides', price: 400, popular: false, inStock: true, img: foodVisuals.broast, desc: 'Crispy glazed chicken wings tossed in tangy spicy buffalo sauce.', variants: [{ name: '6 Pieces', price: 400 }, { name: '12 Pieces', price: 800 }] },
+            { id: 'p-34', name: 'French Fries', category: 'Snacks & Sides', price: 200, popular: false, inStock: true, img: foodVisuals.fries, desc: 'Crispy golden potato fries lightly seasoned with chaat masala.', variants: [{ name: 'Regular', price: 200 }, { name: 'Large', price: 300 }] },
+
+            { id: 'p-35', name: 'Dual Zinger Deal', category: 'Value Meals', price: 1150, popular: false, inStock: true, img: foodVisuals.burger, desc: '2 Crispy Zinger Burgers + 1 Regular Fries + 2 Chilled Drinks.' },
+            { id: 'p-36', name: 'Pizza and Pasta Deal', category: 'Value Meals', price: 1950, popular: false, inStock: true, img: foodVisuals.pizza, desc: '1 Medium Signature Pizza + 1 Full Mac N Cheese Pasta + 2 Drinks.' },
+            { id: 'p-37', name: 'Medium Pizza Deal', category: 'Value Meals', price: 2250, popular: false, inStock: true, img: foodVisuals.pizza2, desc: '2 Medium Pizzas (Any Flavor) + 1.5L Family Drink.' },
+            { id: 'p-38', name: 'Quad Zinger Deal', category: 'Value Meals', price: 2250, popular: false, inStock: true, img: foodVisuals.burger, desc: '4 Crispy Zinger Burgers + 1 Large Fries + 1.5L Family Drink.' },
+            { id: 'p-39', name: 'Large Pizza Deal', category: 'Value Meals', price: 3500, popular: false, inStock: true, img: foodVisuals.pizza, desc: '2 Large Pizzas (Any Flavor) + 6 Hot Wings + 1.5L Family Drink.' },
+
+            { id: 'p-40', name: 'Lotus Qashtutta', category: 'Desserts & Chat', price: 450, popular: true, inStock: true, img: foodVisuals.dessert, desc: 'Velvety Arabic milk cake soaked in cream and layered with Lotus Biscoff spread.' },
+            { id: 'p-41', name: 'Pistachio Qashtutta', category: 'Desserts & Chat', price: 450, popular: false, inStock: true, img: foodVisuals.dessert, desc: 'Rich milk dessert topped with roasted pistachio sauce and crushed nuts.' },
+            { id: 'p-42', name: 'Chocolate & Oreo Qashtutta', category: 'Desserts & Chat', price: 450, popular: false, inStock: true, img: foodVisuals.dessert, desc: 'Creamy Qashtutta topped with Belgian chocolate & crushed Oreo cookies.', variants: [{ name: 'Chocolate', price: 450 }, { name: 'Oreo', price: 450 }] },
+            { id: 'p-43', name: 'Chat & Fruit Chat', category: 'Desserts & Chat', price: 220, popular: false, inStock: true, img: foodVisuals.dessert, desc: 'Freshly prepared desi street-style chat & seasonal fruit chat.', variants: [{ name: 'Dahi Bhalay', price: 220 }, { name: 'Papri Chat', price: 220 }, { name: 'Fruit Chat (300g)', price: 250 }, { name: 'Fruit Chat (500g)', price: 350 }] },
+
+            { id: 'p-44', name: 'Ice Cream Shake', category: 'Shakes & Juices', price: 450, popular: false, inStock: true, hasFlavors: true, img: foodVisuals.shake, desc: 'Thick milkshake blended with Mango, Vanilla, Chocolate, Kulfa, Strawberry, Cold Coffee, Coconut, Pina Colada or Oreo.' },
+            { id: 'p-45', name: 'Khajoor & Badam Shake', category: 'Shakes & Juices', price: 350, popular: false, inStock: true, img: foodVisuals.shake, desc: 'Rich blend of Arabian dates (Khajoor), roasted almonds (Badam) & chilled milk.', variants: [{ name: 'Khajoor & Badam', price: 350 }, { name: 'Khajoor Banana', price: 350 }] },
+            { id: 'p-46', name: 'Mint Margarita & Juices', category: 'Shakes & Juices', price: 170, popular: false, inStock: true, img: foodVisuals.shake, desc: 'Refreshing chilled coolers & fresh juices.', variants: [{ name: 'Lemon Soda', price: 170 }, { name: 'Mint Margarita', price: 250 }, { name: 'Fresh Orange Juice', price: 250 }, { name: 'Fresh Pineapple Juice', price: 250 }] }
+        ];
+
+        const deliveryZones = [
+            { id: 'b17-b', name: 'B-17 Block B', fullName: 'Multi Gardens B-17 (Block B)', fee: 0 },
+            { id: 'b17-a', name: 'B-17 Block A', fullName: 'Multi Gardens B-17 (Block A)', fee: 0 },
+            { id: 'b17-cg', name: 'B-17 Blocks C–G', fullName: 'Multi Gardens B-17 (Blocks C–G)', fee: 0 },
+            { id: 'faisal', name: 'Faisal Hills', fullName: 'Faisal Hills (All Blocks)', fee: 150 },
+            { id: 'sangjani', name: 'Sangjani / GT Rd', fullName: 'Sangjani & GT Road Belt', fee: 150 },
+            { id: 'wah', name: 'Wah / Taxila', fullName: 'Wah Cantt & Taxila', fee: 250 }
+        ];
+
+        const heroBanners = [
+            {
+                headlineTop: 'CRISPY, YUMMY & JUICY FOOD THAT',
+                headlineBig: 'MELT IN FLAVORS',
+                sub: 'Multi Gardens B-17, Islamabad • Free Delivery on All B-17 Orders',
+                bg: foodVisuals.pizza
+            },
+            {
+                headlineTop: 'FROM CHEESY PIZZA TO BIRYANI TASTE',
+                headlineBig: 'BEST OF BOTH WORLDS',
+                sub: 'Safa Signature Pizzas, Lahore Broast & Chatkhara Broasted Biryani',
+                bg: foodVisuals.biryani
+            },
+            {
+                headlineTop: 'ARABIC MILK DESSERT SPECIALTY',
+                headlineBig: 'QASHTUTTA & SHAKES',
+                sub: 'Lotus, Pistachio, Oreo & Belgian Chocolate Qashtutta • Rs. 450',
+                bg: foodVisuals.dessert
+            }
+        ];
+
+        const shakeFlavors = ['Mango', 'Vanilla', 'Chocolate', 'Kulfa', 'Strawberry', 'Cold Coffee', 'Coconut', 'Pina Colada', 'Oreo'];
+        const pizzaCrusts = [
+            { name: 'Classic Pan', price: 0 },
+            { name: 'Crispy Thin', price: 0 },
+            { name: 'Cheese Stuffed', price: 250 }
+        ];
+        const menuAddons = [
+            { name: 'Signature Garlic Mayo Dip', price: 70 },
+            { name: 'Extra Mozzarella Cheese', price: 180 },
+            { name: 'Mint Raita', price: 40 },
+            { name: 'Chilled Drink (345ml)', price: 100 }
+        ];
+
+        let categories = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES)) || defaultCategories;
+        let products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || defaultProducts;
+        let orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
+        let staffPin = localStorage.getItem(PIN_STORAGE_KEY) || '7860';
+        let lastCustomerOrderId = localStorage.getItem(STORAGE_KEYS.LAST_CUSTOMER_ORDER_ID) || null;
+        let lastSeenConfirmedSignal = null;
+
+        function saveStoreData() {
+            localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+            localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+        }
+
+        // =========================================================================
+        // 2. APPLICATION STATE & REAL-TIME CONFIRMATION LISTENER
+        // =========================================================================
+        let heroIdx = 0;
+        let activeCategoryFilter = 'All';
+        let orderMode = 'Delivery';
+        let selectedZone = deliveryZones[0];
+        let cart = [];
+        let activeVoucher = null;
+        let paymentMethod = 'COD';
+        let unreadOrderCount = 0;
+        let isAdminAuthenticated = false;
+        let newProductUploadedDataUrl = '';
+        let editProductUploadedDataUrl = '';
+
+        let pModal = {
+            product: null,
+            variant: null,
+            flavor: shakeFlavors[0],
+            crust: pizzaCrusts[0],
+            addons: [],
+            qty: 1
+        };
+
+        // Cross-tab & same-session listener for Order Confirmations & Catalog Updates
+        window.addEventListener('storage', (event) => {
+            if (event.key === STORAGE_KEYS.ORDERS) {
+                orders = JSON.parse(event.newValue || '[]');
+                if (isAdminAuthenticated && !document.getElementById('adminPortalView').classList.contains('hidden')) {
+                    renderAdminPanel();
+                }
+                checkCustomerOrderConfirmation();
+            }
+            if (event.key === STORAGE_KEYS.PRODUCTS || event.key === STORAGE_KEYS.CATEGORIES) {
+                categories = JSON.parse(localStorage.getItem(STORAGE_KEYS.CATEGORIES) || JSON.stringify(defaultCategories));
+                products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS) || JSON.stringify(defaultProducts));
+                renderCategoryPills();
+                renderStorefrontMenu();
+            }
+            if (event.key === STORAGE_KEYS.CONFIRMED_SIGNAL && event.newValue) {
+                checkCustomerOrderConfirmation();
+            }
+        });
+
+        function checkCustomerOrderConfirmation() {
+            orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || JSON.stringify(orders));
+            lastCustomerOrderId = localStorage.getItem(STORAGE_KEYS.LAST_CUSTOMER_ORDER_ID) || lastCustomerOrderId;
+            if (!lastCustomerOrderId) return;
+
+            const myOrder = orders.find(o => o.id === lastCustomerOrderId);
+            if (!myOrder) return;
+
+            syncHeaderOrderSummaryButton(myOrder);
+
+            const signalRaw = localStorage.getItem(STORAGE_KEYS.CONFIRMED_SIGNAL);
+            if (myOrder.status === 'CONFIRMED' && signalRaw) {
+                try {
+                    const sig = JSON.parse(signalRaw);
+                    if (sig.orderId === myOrder.id && sig.ts !== lastSeenConfirmedSignal) {
+                        lastSeenConfirmedSignal = sig.ts;
+                        showCustomerConfirmationBanner(myOrder);
+                    }
+                } catch (e) {}
+            }
+        }
+
+        function showCustomerConfirmationBanner(order) {
+            playOrderChime();
+            document.getElementById('confirmedAlertOrderId').textContent = `#${order.id}`;
+            document.getElementById('confirmedAlertMessage').textContent =
+                `Your order #${order.id} has been CONFIRMED by Safa Café (${SAFA_PHONE_DISPLAY})!`;
+            const waText = encodeURIComponent(
+                `Assalam-o-Alaikum Safa Café, my order #${order.id} (${order.orderMode}) is confirmed. Customer: ${order.customerName}.`
+            );
+            document.getElementById('confirmedAlertWaLink').href = `https://wa.me/${SAFA_WHATSAPP}?text=${waText}`;
+            document.getElementById('customerConfirmedAlert').classList.remove('hidden');
+        }
+
+        function dismissCustomerConfirmedAlert() {
+            document.getElementById('customerConfirmedAlert').classList.add('hidden');
+        }
+
+        function syncHeaderOrderSummaryButton(order) {
+            const btn = document.getElementById('headerOrderSummaryBtn');
+            const dot = document.getElementById('headerOrderStatusDot');
+            const label = document.getElementById('headerOrderSummaryLabel');
+            if (!order) {
+                btn.classList.add('hidden');
+                return;
+            }
+            btn.classList.remove('hidden');
+            btn.classList.add('flex');
+            if (order.status === 'CONFIRMED') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                label.textContent = `#${order.id} • Confirmed`;
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-[#f5b800]';
+                label.textContent = `#${order.id} • Received`;
+            }
+        }
+
+        // =========================================================================
+        // 3. SEPARATE ADMIN PORTAL ROUTING (#admin-portal) & PIN GATE
+        // =========================================================================
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+
+        function handleLogoTap() {
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+
+            if (logoTapCount >= 5) {
+                logoTapCount = 0;
+                openAdminGate();
+            } else if (!document.getElementById('storefrontView').classList.contains('hidden')) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showStorefrontView();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                e.preventDefault();
+                openAdminGate();
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#admin-portal') {
+                openAdminGate();
+            }
+        });
+
+        function openAdminGate() {
+            if (isAdminAuthenticated) {
+                showAdminPortal();
+                return;
+            }
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('adminPinError').classList.add('hidden');
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            document.getElementById('adminLoginModal').classList.add('flex');
+            setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+            document.getElementById('adminLoginModal').classList.remove('flex');
+            if (window.location.hash === '#admin-portal') {
+                history.replaceState(null, '', window.location.pathname);
+            }
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('adminPinInput').value.trim();
+            if (entered === staffPin) {
+                isAdminAuthenticated = true;
+                closeAdminLogin();
+                showAdminPortal();
+            } else {
+                document.getElementById('adminPinError').classList.remove('hidden');
+            }
+        }
+
+        function openPinChangePrompt() {
+            const nextPin = prompt('Enter new 4-digit Staff PIN:', staffPin);
+            if (nextPin && /^\d{4,6}$/.test(nextPin.trim())) {
+                staffPin = nextPin.trim();
+                localStorage.setItem(PIN_STORAGE_KEY, staffPin);
+                showToast('Staff PIN updated');
+            } else if (nextPin !== null) {
+                showToast('PIN must be 4 to 6 digits');
+            }
+        }
+
+        function showAdminPortal() {
+            window.location.hash = 'admin-portal';
+            document.getElementById('storefrontView').classList.add('hidden');
+            document.getElementById('checkoutView').classList.add('hidden');
+            document.getElementById('floatingCartBar').classList.add('hidden');
+            document.getElementById('adminPortalView').classList.remove('hidden');
+            renderAdminPanel();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function lockAndExitAdminPortal() {
+            isAdminAuthenticated = false;
+            document.getElementById('adminPortalView').classList.add('hidden');
+            if (window.location.hash === '#admin-portal') {
+                history.replaceState(null, '', window.location.pathname);
+            }
+            showStorefrontView();
+            showToast('Staff Portal locked');
+        }
+
+        function playOrderChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                [880, 1174.66, 1567.98].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.13);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.13);
+                    gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + idx * 0.13 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.13 + 0.5);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.13);
+                    osc.stop(ctx.currentTime + idx * 0.13 + 0.55);
+                });
+            } catch (err) {}
+        }
+
+        // =========================================================================
+        // 4. HERO CAROUSEL & DELIVERY / PICKUP SELECTOR
+        // =========================================================================
+        function renderHeroBanner() {
+            const slide = heroBanners[heroIdx];
+            document.getElementById('heroBgLayer').style.backgroundImage = `url('${slide.bg}')`;
+            document.getElementById('heroContent').innerHTML = `
+                <p class="font-display font-extrabold text-sm sm:text-xl tracking-wide uppercase text-white drop-shadow">
+                    ${slide.headlineTop}
+                </p>
+                <h2 class="font-banner font-bold text-3xl sm:text-6xl lg:text-7xl tracking-tight text-[#f5b800] drop-shadow-lg leading-none">
+                    ${slide.headlineBig}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-200 font-medium max-w-lg mx-auto pt-1">
+                    ${slide.sub}
+                </p>
+            `;
+            document.getElementById('heroIndicators').innerHTML = heroBanners.map((_, i) => `
+                <button onclick="setHeroSlide(${i})" aria-label="Banner ${i + 1}" class="h-2 rounded-full transition-all ${i === heroIdx ? 'w-7 bg-[#f5b800]' : 'w-2 bg-white/35'}"></button>
+            `).join('');
+        }
+
+        function nextHeroSlide() { heroIdx = (heroIdx + 1) % heroBanners.length; renderHeroBanner(); }
+        function prevHeroSlide() { heroIdx = (heroIdx - 1 + heroBanners.length) % heroBanners.length; renderHeroBanner(); }
+        function setHeroSlide(i) { heroIdx = i; renderHeroBanner(); }
+
+        function openZoneModal() {
+            renderZoneModalBody();
+            document.getElementById('zoneModal').classList.remove('hidden');
+            document.getElementById('zoneModal').classList.add('flex');
+        }
+
+        function closeZoneModal() {
+            document.getElementById('zoneModal').classList.add('hidden');
+            document.getElementById('zoneModal').classList.remove('flex');
+            syncOrderModeUI();
+        }
+
+        function setOrderMode(mode) {
+            orderMode = mode;
+            renderZoneModalBody();
+            syncOrderModeUI();
+        }
+
+        function selectDeliveryZone(zoneId) {
+            selectedZone = deliveryZones.find(z => z.id === zoneId) || deliveryZones[0];
+            renderZoneModalBody();
+            syncOrderModeUI();
+        }
+
+        function renderZoneModalBody() {
+            const delBtn = document.getElementById('modalModeDelivery');
+            const pickBtn = document.getElementById('modalModePickup');
+            if (orderMode === 'Delivery') {
+                delBtn.className = 'py-2 rounded-full text-xs font-extrabold bg-[#f5b800] text-black transition';
+                pickBtn.className = 'py-2 rounded-full text-xs font-extrabold text-slate-400 hover:text-white transition';
+                document.getElementById('modalZoneBody').innerHTML = deliveryZones.map(z => {
+                    const active = z.id === selectedZone.id;
+                    return `
+                        <button type="button" onclick="selectDeliveryZone('${z.id}')" class="w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition ${active ? 'border-[#f5b800] bg-[#1b1f26]' : 'border-[#262b34] bg-[#0d0f12] hover:border-slate-600'}">
+                            <div>
+                                <p class="text-xs sm:text-sm font-extrabold text-white">${z.fullName}</p>
+                                <p class="text-[11px] text-slate-400">Safa Café B-17 Dispatch</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${z.fee === 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#1b1f26] text-[#f5b800]'}">
+                                ${z.fee === 0 ? 'Free Delivery' : 'Rs. ' + z.fee}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+            } else {
+                pickBtn.className = 'py-2 rounded-full text-xs font-extrabold bg-[#f5b800] text-black transition';
+                delBtn.className = 'py-2 rounded-full text-xs font-extrabold text-slate-400 hover:text-white transition';
+                document.getElementById('modalZoneBody').innerHTML = `
+                    <div class="p-4 rounded-2xl border-2 border-[#f5b800] bg-[#1b1f26] space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold uppercase text-[#f5b800]">Safa Café Counter Pickup</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">Rs. 0 Delivery</span>
+                        </div>
+                        <p class="text-sm font-extrabold text-white">Mumtaz Plaza, Basement HBL Bank 1 MR 1, Block B, Multi Gardens B-17, Islamabad</p>
+                        <p class="text-xs text-slate-400">Collect directly from Safa Café (051-5203032).</p>
+                    </div>
+                `;
+            }
+        }
+
+        function syncOrderModeUI() {
+            const typeLabel = document.getElementById('headerOrderTypeLabel');
+            const zoneText = document.getElementById('headerZoneText');
+            if (orderMode === 'Delivery') {
+                typeLabel.textContent = 'DELIVERY';
+                zoneText.textContent = selectedZone.name;
+            } else {
+                typeLabel.textContent = 'PICKUP';
+                zoneText.textContent = 'Mumtaz Plaza B-17';
+            }
+
+            const chkDelBtn = document.getElementById('chkToggleDelivery');
+            const chkPickBtn = document.getElementById('chkTogglePickup');
+            const addrGroup = document.getElementById('deliveryAddressGroup');
+            const addrInput = document.getElementById('chkAddress');
+            const landmarkGroup = document.getElementById('landmarkGroup');
+            const pickupBox = document.getElementById('pickupBranchBox');
+            const modeIcon = document.getElementById('checkoutModeIcon');
+            const modeBadge = document.getElementById('checkoutModeBadge');
+            const codTitle = document.getElementById('codOptionTitle');
+            const instrLabel = document.getElementById('instructionsLabel');
+            const instrInput = document.getElementById('chkInstructions');
+
+            if (orderMode === 'Delivery') {
+                chkDelBtn.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#f5b800] text-black transition';
+                chkPickBtn.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold text-slate-400 hover:text-white transition';
+                addrGroup.classList.remove('hidden');
+                landmarkGroup.classList.remove('hidden');
+                addrInput.required = true;
+                pickupBox.classList.add('hidden');
+                modeIcon.textContent = '🛵';
+                modeBadge.textContent = 'Delivery Order';
+                document.getElementById('chkZoneTag').textContent = selectedZone.name;
+                codTitle.textContent = 'Cash on Delivery';
+                instrLabel.textContent = 'Delivery Instructions';
+                instrInput.placeholder = 'Delivery Instructions';
+            } else {
+                chkPickBtn.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#f5b800] text-black transition';
+                chkDelBtn.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold text-slate-400 hover:text-white transition';
+                addrGroup.classList.add('hidden');
+                landmarkGroup.classList.add('hidden');
+                addrInput.required = false;
+                pickupBox.classList.remove('hidden');
+                modeIcon.textContent = '🛍️';
+                modeBadge.textContent = 'Pickup Order';
+                codTitle.textContent = 'Pay at Counter';
+                instrLabel.textContent = 'Pickup Instructions';
+                instrInput.placeholder = 'Any special instructions for your pickup order';
+            }
+
+            updateAllCartDisplays();
+        }
+
+        // =========================================================================
+        // 5. STOREFRONT MENU RENDERING
+        // =========================================================================
+        function renderCategoryPills() {
+            const bar = document.getElementById('categoryPillBar');
+            const allCats = [{ id: 'all', name: 'All' }, ...categories];
+            bar.innerHTML = allCats.map(cat => {
+                const isSelected = activeCategoryFilter === cat.name;
+                return `
+                    <button onclick="selectCategoryFilter('${cat.name}')" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-extrabold whitespace-nowrap transition ${isSelected ? 'bg-[#f5b800] text-black shadow-sm' : 'bg-[#14171c] hover:bg-[#1b1f26] text-slate-200 border border-[#262b34]'}">
+                        ${cat.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategoryFilter(catName) {
+            activeCategoryFilter = catName;
+            renderCategoryPills();
+            renderStorefrontMenu();
+        }
+
+        function getCartQtyForProduct(productId) {
+            return cart.filter(item => item.productId === productId).reduce((sum, i) => sum + i.qty, 0);
+        }
+
+        function renderStorefrontMenu() {
+            const search = document.getElementById('menuSearchInput').value.trim().toLowerCase();
+            const popularSection = document.getElementById('popularSection');
+            const popularGrid = document.getElementById('popularItemsGrid');
+            const sectionsContainer = document.getElementById('menuSectionsContainer');
+
+            if (activeCategoryFilter === 'All' && !search) {
+                popularSection.classList.remove('hidden');
+                const popularList = products.filter(p => p.popular && p.inStock).slice(0, 4);
+                popularGrid.innerHTML = popularList.map(p => {
+                    const hasVariants = p.variants && p.variants.length > 1;
+                    return `
+                        <div onclick="openProductModal('${p.id}')" class="group cursor-pointer space-y-2.5">
+                            <div class="relative aspect-square rounded-3xl bg-[#14171c] overflow-hidden border border-[#262b34] group-hover:border-[#f5b800]/60 transition">
+                                <img src="${p.img || defaultFoodImg}" alt="${p.name}" onerror="this.src='${defaultFoodImg}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <button type="button" aria-label="Add ${p.name}" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-[#f5b800] group-hover:bg-[#ffcc00] text-black flex items-center justify-center shadow-lg transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                </button>
+                            </div>
+                            <div class="px-1">
+                                <h3 class="font-display font-extrabold text-sm sm:text-base text-white leading-snug">${p.name}</h3>
+                                <p class="text-xs sm:text-sm font-extrabold text-[#f5b800] mt-0.5">
+                                    ${hasVariants ? `<span class="font-semibold text-slate-400 text-xs">From</span> ` : ''}Rs. ${p.price.toLocaleString()}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                popularSection.classList.add('hidden');
+            }
+
+            const visibleCategories = activeCategoryFilter === 'All'
+                ? categories
+                : categories.filter(c => c.name === activeCategoryFilter);
+
+            let html = '';
+            visibleCategories.forEach(cat => {
+                const catProducts = products.filter(p => {
+                    const matchCat = p.category === cat.name;
+                    const matchSearch = !search || p.name.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search);
+                    return matchCat && matchSearch;
+                });
+
+                if (catProducts.length === 0) return;
+
+                html += `
+                    <div class="space-y-6">
+                        <div class="relative overflow-hidden rounded-[26px] sm:rounded-[30px] category-banner-texture border border-[#262b34] min-h-[120px] sm:min-h-[175px] px-6 sm:px-14 py-6 flex items-center justify-between shadow-lg">
+                            <h2 class="font-banner font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-wide uppercase z-10 drop-shadow">
+                                ${cat.bannerTitle || cat.name}
+                            </h2>
+                            <img src="${cat.bannerImg || defaultFoodImg}" alt="${cat.name}" onerror="this.src='${defaultFoodImg}'" class="w-28 h-28 sm:w-44 sm:h-44 object-cover rounded-full border-4 border-[#f5b800]/30 shadow-2xl shrink-0 -mr-2 sm:mr-2">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                            ${catProducts.map(p => {
+                                const hasVariants = p.variants && p.variants.length > 1;
+                                const qtyInCart = getCartQtyForProduct(p.id);
+                                return `
+                                    <div onclick="${p.inStock ? `openProductModal('${p.id}')` : ''}" class="relative obsidian-card rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-4 min-h-[148px] ${p.inStock ? 'cursor-pointer' : 'opacity-50 cursor-not-allowed'}">
+                                        ${p.popular ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#f5b800] text-black text-[10px] font-extrabold shadow-xs">Popular</span>` : ''}
+                                        ${!p.inStock ? `<span class="absolute top-3 left-4 px-2.5 py-0.5 rounded-full bg-[#d9232e]/25 text-[#ff6b72] text-[10px] font-extrabold">Sold Out</span>` : ''}
+
+                                        <div class="flex flex-col justify-between self-stretch py-1 flex-1 min-w-0">
+                                            <div>
+                                                <h3 class="font-display font-extrabold text-sm sm:text-base text-white leading-snug">${p.name}</h3>
+                                                <p class="text-[11px] text-slate-400 line-clamp-2 mt-1">${p.desc}</p>
+                                            </div>
+                                            <p class="text-xs sm:text-sm font-extrabold text-[#f5b800] pt-2">
+                                                ${hasVariants ? `<span class="font-semibold text-slate-400 text-xs">From</span> ` : ''}Rs. ${p.price.toLocaleString()}
+                                            </p>
+                                        </div>
+
+                                        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-[#1b1f26] border border-[#262b34] shrink-0 flex items-center justify-center p-1.5">
+                                            <img src="${p.img || defaultFoodImg}" alt="${p.name}" onerror="this.src='${defaultFoodImg}'" class="w-full h-full object-cover rounded-xl">
+
+                                            ${!p.inStock ? '' : qtyInCart > 0 ? `
+                                                <div onclick="event.stopPropagation()" class="absolute -bottom-2 right-1 flex items-center gap-2 bg-[#14171c] border border-[#f5b800] rounded-full px-2.5 py-1 shadow-md">
+                                                    <button type="button" onclick="decrementProductFromCard('${p.id}')" aria-label="Remove one" class="text-[#ff6b72] hover:scale-110 transition">
+                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                                    </button>
+                                                    <span class="text-xs font-extrabold text-white min-w-[14px] text-center">${qtyInCart}</span>
+                                                    <button type="button" onclick="openProductModal('${p.id}')" aria-label="Add more" class="text-[#f5b800] font-black text-sm leading-none">+</button>
+                                                </div>
+                                            ` : `
+                                                <button type="button" aria-label="Add ${p.name}" class="absolute -bottom-2 right-1 w-9 h-9 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black flex items-center justify-center shadow-md transition">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                                </button>
+                                            `}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (!html) {
+                html = `
+                    <div class="text-center py-16 bg-[#14171c] rounded-3xl border border-[#262b34] space-y-3">
+                        <p class="text-3xl">🍽️</p>
+                        <h3 class="font-display font-extrabold text-lg text-white">No dishes matched your search</h3>
+                        <button onclick="resetMenuSearch()" class="px-5 py-2.5 rounded-full bg-[#f5b800] text-black text-xs font-extrabold">Show All Menu Items</button>
+                    </div>
+                `;
+            }
+            sectionsContainer.innerHTML = html;
+        }
+
+        function clearSearchIfAny() {
+            const input = document.getElementById('menuSearchInput');
+            if (input.value.trim()) {
+                input.value = '';
+                renderStorefrontMenu();
+            }
+        }
+
+        function resetMenuSearch() {
+            document.getElementById('menuSearchInput').value = '';
+            activeCategoryFilter = 'All';
+            renderCategoryPills();
+            renderStorefrontMenu();
+        }
+
+        function decrementProductFromCard(productId) {
+            for (let i = cart.length - 1; i >= 0; i--) {
+                if (cart[i].productId === productId) {
+                    cart[i].qty -= 1;
+                    if (cart[i].qty <= 0) cart.splice(i, 1);
+                    break;
+                }
+            }
+            updateAllCartDisplays();
+            renderStorefrontMenu();
+        }
+
+        // =========================================================================
+        // 6. PRODUCT CUSTOMIZATION MODAL
+        // =========================================================================
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || !product.inStock) return;
+
+            pModal = {
+                product,
+                variant: product.variants ? product.variants[0] : { name: 'Regular', price: product.price },
+                flavor: shakeFlavors[0],
+                crust: pizzaCrusts[0],
+                addons: [],
+                qty: 1
+            };
+
+            document.getElementById('pModalCat').textContent = product.category;
+            document.getElementById('pModalName').textContent = product.name;
+            document.getElementById('pModalDesc').textContent = product.desc;
+            document.getElementById('pModalNote').value = '';
+
+            const varWrap = document.getElementById('pModalVariantsWrap');
+            if (product.variants && product.variants.length > 0) {
+                varWrap.classList.remove('hidden');
+                renderPModalVariants();
+            } else {
+                varWrap.classList.add('hidden');
+            }
+
+            const flavWrap = document.getElementById('pModalFlavorsWrap');
+            if (product.hasFlavors) {
+                flavWrap.classList.remove('hidden');
+                renderPModalFlavors();
+            } else {
+                flavWrap.classList.add('hidden');
+            }
+
+            const crustWrap = document.getElementById('pModalCrustWrap');
+            if (product.isPizza) {
+                crustWrap.classList.remove('hidden');
+                renderPModalCrusts();
+            } else {
+                crustWrap.classList.add('hidden');
+            }
+
+            renderPModalAddons();
+            updatePModalPrice();
+
+            document.getElementById('productModal').classList.remove('hidden');
+            document.getElementById('productModal').classList.add('flex');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.getElementById('productModal').classList.remove('flex');
+        }
+
+        function renderPModalVariants() {
+            document.getElementById('pModalVariantsGrid').innerHTML = pModal.product.variants.map((v, i) => {
+                const active = pModal.variant.name === v.name;
+                return `
+                    <button type="button" onclick="selectPModalVariant(${i})" class="p-3 rounded-2xl border text-left flex items-center justify-between transition ${active ? 'border-[#f5b800] bg-[#1b1f26]' : 'border-[#262b34] bg-[#0d0f12] hover:border-slate-600'}">
+                        <span class="text-xs font-extrabold text-white">${v.name}</span>
+                        <span class="text-xs font-extrabold text-[#f5b800]">Rs. ${v.price}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPModalVariant(i) { pModal.variant = pModal.product.variants[i]; renderPModalVariants(); updatePModalPrice(); }
+
+        function renderPModalFlavors() {
+            document.getElementById('pModalFlavorsGrid').innerHTML = shakeFlavors.map(f => {
+                const active = pModal.flavor === f;
+                return `
+                    <button type="button" onclick="selectPModalFlavor('${f}')" class="py-2 px-2.5 rounded-xl border text-xs font-extrabold transition ${active ? 'bg-[#f5b800] text-black border-[#f5b800]' : 'bg-[#0d0f12] text-slate-300 border-[#262b34]'}">
+                        ${f}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPModalFlavor(f) { pModal.flavor = f; renderPModalFlavors(); }
+
+        function renderPModalCrusts() {
+            document.getElementById('pModalCrustGrid').innerHTML = pizzaCrusts.map((c, i) => {
+                const active = pModal.crust.name === c.name;
+                return `
+                    <button type="button" onclick="selectPModalCrust(${i})" class="p-2.5 rounded-xl border text-left transition ${active ? 'border-[#f5b800] bg-[#1b1f26]' : 'border-[#262b34] bg-[#0d0f12]'}">
+                        <span class="block text-[11px] font-extrabold text-white">${c.name}</span>
+                        <span class="block text-[10px] font-semibold text-slate-400">${c.price === 0 ? 'Included' : '+Rs. ' + c.price}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPModalCrust(i) { pModal.crust = pizzaCrusts[i]; renderPModalCrusts(); updatePModalPrice(); }
+
+        function renderPModalAddons() {
+            document.getElementById('pModalAddonsList').innerHTML = menuAddons.map((a, i) => {
+                const checked = pModal.addons.some(x => x.name === a.name);
+                return `
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-[#0d0f12] border ${checked ? 'border-[#f5b800]' : 'border-[#262b34]'} cursor-pointer text-xs">
+                        <span class="flex items-center gap-2.5 font-bold text-slate-200">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePModalAddon(${i})" class="accent-[#f5b800] w-4 h-4">
+                            ${a.name}
+                        </span>
+                        <span class="font-extrabold text-[#f5b800]">+Rs. ${a.price}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function togglePModalAddon(i) {
+            const addon = menuAddons[i];
+            const idx = pModal.addons.findIndex(x => x.name === addon.name);
+            if (idx > -1) pModal.addons.splice(idx, 1);
+            else pModal.addons.push(addon);
+            renderPModalAddons();
+            updatePModalPrice();
+        }
+
+        function updateProductModalQty(delta) {
+            pModal.qty = Math.max(1, pModal.qty + delta);
+            updatePModalPrice();
+        }
+
+        function getPModalUnitTotal() {
+            let total = pModal.variant.price;
+            if (pModal.product.isPizza) total += pModal.crust.price;
+            pModal.addons.forEach(a => total += a.price);
+            return total;
+        }
+
+        function updatePModalPrice() {
+            document.getElementById('pModalQty').textContent = pModal.qty;
+            document.getElementById('pModalPrice').textContent = `Rs. ${(getPModalUnitTotal() * pModal.qty).toLocaleString()}`;
+        }
+
+        function addProductFromModal() {
+            const unitPrice = getPModalUnitTotal();
+            const tags = [];
+            if (pModal.product.variants) tags.push(pModal.variant.name);
+            if (pModal.product.hasFlavors) tags.push(pModal.flavor);
+            if (pModal.product.isPizza) tags.push(pModal.crust.name);
+            if (pModal.addons.length > 0) tags.push(pModal.addons.map(a => a.name).join(', '));
+            const note = document.getElementById('pModalNote').value.trim();
+            if (note) tags.push(`"${note}"`);
+
+            cart.push({
+                uid: Date.now() + Math.random(),
+                productId: pModal.product.id,
+                name: pModal.product.name,
+                img: pModal.product.img || defaultFoodImg,
+                variantLabel: tags.join(' • ') || 'Regular',
+                unitPrice,
+                qty: pModal.qty
+            });
+
+            closeProductModal();
+            updateAllCartDisplays();
+            renderStorefrontMenu();
+            showToast(`Added ${pModal.qty}x ${pModal.product.name}`);
+        }
+
+        function quickAddUpsell(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+            const label = prod.variants ? prod.variants[0].name : 'Regular';
+            const existing = cart.find(c => c.productId === prod.id && c.variantLabel === label);
+            if (existing) existing.qty += 1;
+            else {
+                cart.push({
+                    uid: Date.now() + Math.random(),
+                    productId: prod.id,
+                    name: prod.name,
+                    img: prod.img || defaultFoodImg,
+                    variantLabel: label,
+                    unitPrice: prod.price,
+                    qty: 1
+                });
+            }
+            updateAllCartDisplays();
+            renderStorefrontMenu();
+            showToast(`Added ${prod.name}`);
+        }
+
+        // =========================================================================
+        // 7. CART DRAWER, CHECKOUT & ORDER PLACEMENT (NO TRACKING)
+        // =========================================================================
+        function openCartDrawer() {
+            updateAllCartDisplays();
+            document.getElementById('cartDrawer').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.add('flex');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartDrawer').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.remove('flex');
+        }
+
+        function changeCartItemQty(idx, delta) {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateAllCartDisplays();
+            renderStorefrontMenu();
+            if (cart.length === 0 && !document.getElementById('checkoutView').classList.contains('hidden')) {
+                showStorefrontView();
+            }
+        }
+
+        function getFinancialSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+            let discount = 0;
+            if (activeVoucher && activeVoucher.type === 'percent') {
+                discount = Math.round(subtotal * (activeVoucher.value / 100));
+            }
+            const netSubtotal = Math.max(0, subtotal - discount);
+            const taxRate = paymentMethod === 'Card' ? 0.15 : 0.05;
+            const tax = Math.round(netSubtotal * taxRate);
+
+            let deliveryFee = orderMode === 'Pickup' ? 0 : selectedZone.fee;
+            if (activeVoucher && activeVoucher.type === 'freedelivery') {
+                deliveryFee = 0;
+            }
+            const grandTotal = netSubtotal + tax + deliveryFee;
+            return { subtotal, discount, taxRate, tax, deliveryFee, grandTotal };
+        }
+
+        function updateAllCartDisplays() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            const fin = getFinancialSummary();
+
+            const badge = document.getElementById('headerCartBadge');
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+
+            const floatingBar = document.getElementById('floatingCartBar');
+            const isStorefrontVisible = !document.getElementById('storefrontView').classList.contains('hidden');
+            if (count > 0 && isStorefrontVisible) {
+                floatingBar.classList.remove('hidden');
+                floatingBar.classList.add('flex');
+                document.getElementById('floatingCartCount').textContent = count;
+                document.getElementById('floatingCartTotal').textContent = `Rs. ${fin.subtotal.toLocaleString()}`;
+                document.getElementById('floatingDeliveryTag').textContent =
+                    orderMode === 'Pickup' ? '🛍️ Pickup at B-17 (Rs. 0 Delivery)' :
+                    (fin.deliveryFee === 0 ? '🎉 Free Delivery!' : `🛵 Delivery Fee: Rs. ${fin.deliveryFee}`);
+            } else {
+                floatingBar.classList.add('hidden');
+                floatingBar.classList.remove('flex');
+            }
+
+            const drawerItems = document.getElementById('drawerCartItems');
+            const drawerFooter = document.getElementById('drawerFooter');
+            if (cart.length === 0) {
+                drawerItems.innerHTML = `
+                    <div class="text-center py-10 bg-[#14171c] rounded-3xl border border-[#262b34] space-y-2">
+                        <p class="text-4xl">🛒</p>
+                        <h4 class="font-display font-extrabold text-sm text-white">Your cart is empty</h4>
+                        <p class="text-xs text-slate-400">Tap + on any dish to start your Safa Café order.</p>
+                    </div>
+                `;
+                drawerFooter.classList.add('hidden');
+            } else {
+                drawerFooter.classList.remove('hidden');
+                drawerItems.innerHTML = cart.map((item, idx) => `
+                    <div class="bg-[#14171c] rounded-2xl border border-[#262b34] p-3.5 flex items-center justify-between gap-3">
+                        <img src="${item.img}" alt="${item.name}" onerror="this.src='${defaultFoodImg}'" class="w-16 h-16 rounded-xl object-cover bg-[#1b1f26] shrink-0">
+                        <div class="flex-1 min-w-0 space-y-1">
+                            <h4 class="font-display font-extrabold text-xs sm:text-sm text-white truncate">${item.name}</h4>
+                            <span class="inline-block px-2 py-0.5 rounded-md bg-[#1b1f26] text-[10px] font-bold text-slate-300 truncate max-w-full">${item.variantLabel}</span>
+                            <p class="text-xs font-extrabold text-[#f5b800]">Rs. ${(item.unitPrice * item.qty).toLocaleString()}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-[#0d0f12] border border-[#262b34] rounded-full px-2.5 py-1 shrink-0">
+                            <button type="button" onclick="changeCartItemQty(${idx}, -1)" class="text-[#ff6b72] hover:scale-110 transition">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                            <span class="text-xs font-extrabold text-white w-4 text-center">${item.qty}</span>
+                            <button type="button" onclick="changeCartItemQty(${idx}, 1)" class="text-[#f5b800] font-black text-sm leading-none">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('drawerSubtotal').textContent = `Rs. ${fin.subtotal.toLocaleString()}`;
+
+            const upsellCandidates = ['p-34', 'p-33', 'p-40'].map(id => products.find(p => p.id === id && p.inStock)).filter(Boolean);
+            document.getElementById('drawerUpsellGrid').innerHTML = upsellCandidates.map(u => `
+                <div class="bg-[#14171c] rounded-2xl border border-[#262b34] p-2 space-y-1.5">
+                    <div class="relative aspect-square rounded-xl bg-[#1b1f26] overflow-hidden">
+                        <img src="${u.img}" alt="${u.name}" onerror="this.src='${defaultFoodImg}'" class="w-full h-full object-cover">
+                        <button type="button" onclick="quickAddUpsell('${u.id}')" class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-[#f5b800] hover:bg-[#ffcc00] text-black flex items-center justify-center text-xs font-black shadow transition">+</button>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-extrabold text-[#f5b800]">Rs. ${u.price}</p>
+                        <p class="text-[10px] text-slate-400 truncate">${u.name}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('chkItemCount').textContent = count;
+            document.getElementById('chkItemsList').innerHTML = cart.map(item => `
+                <div class="pt-2.5 first:pt-0 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${item.img}" alt="${item.name}" onerror="this.src='${defaultFoodImg}'" class="w-11 h-11 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold text-white truncate">${item.qty}x ${item.name}</p>
+                            <p class="text-[10px] text-slate-400 truncate">${item.variantLabel}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-[#f5b800] shrink-0">Rs. ${(item.unitPrice * item.qty).toLocaleString()}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('chkSubtotal').textContent = `Rs. ${fin.subtotal.toLocaleString()}`;
+            const discRow = document.getElementById('chkDiscountRow');
+            if (fin.discount > 0) {
+                discRow.classList.remove('hidden');
+                discRow.classList.add('flex');
+                document.getElementById('chkDiscount').textContent = `-Rs. ${fin.discount.toLocaleString()}`;
+            } else {
+                discRow.classList.add('hidden');
+                discRow.classList.remove('flex');
+            }
+
+            document.getElementById('chkTaxLabel').textContent = paymentMethod === 'Card' ? 'GST (15% Card)' : 'GST (5% Cash/Wallet)';
+            document.getElementById('chkTax').textContent = `Rs. ${fin.tax.toLocaleString()}`;
+            document.getElementById('chkDeliveryFee').textContent = fin.deliveryFee === 0 ? 'Rs. 0' : `Rs. ${fin.deliveryFee.toLocaleString()}`;
+            document.getElementById('chkGrandTotal').textContent = `Rs. ${fin.grandTotal.toLocaleString()}`;
+
+            const promoPill = document.getElementById('chkDeliveryPromoPill');
+            if (orderMode === 'Pickup') {
+                promoPill.textContent = '🛍️ Pickup at Safa Café B-17 — Zero Delivery Fee!';
+            } else if (fin.deliveryFee === 0) {
+                promoPill.textContent = '🎉 Free Delivery!';
+            } else {
+                promoPill.textContent = `🛵 Standard Zone Delivery: Rs. ${fin.deliveryFee}`;
+            }
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) return;
+            closeCartDrawer();
+            document.getElementById('storefrontView').classList.add('hidden');
+            document.getElementById('adminPortalView').classList.add('hidden');
+            document.getElementById('checkoutView').classList.remove('hidden');
+            syncOrderModeUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showStorefrontView() {
+            document.getElementById('checkoutView').classList.add('hidden');
+            document.getElementById('adminPortalView').classList.add('hidden');
+            document.getElementById('storefrontView').classList.remove('hidden');
+            updateAllCartDisplays();
+            renderCategoryPills();
+            renderStorefrontMenu();
+        }
+
+        function setPaymentMethod(method) {
+            paymentMethod = method;
+            document.querySelectorAll('.chk-pay-btn').forEach(btn => {
+                if (btn.dataset.chkpay === method) {
+                    btn.className = 'chk-pay-btn p-3 rounded-xl border-2 border-[#f5b800] bg-[#1b1f26] text-white font-extrabold text-left';
+                } else {
+                    btn.className = 'chk-pay-btn p-3 rounded-xl border border-[#262b34] bg-[#0d0f12] text-slate-300 font-bold text-left hover:border-slate-600';
+                }
+            });
+            updateAllCartDisplays();
+        }
+
+        function applyPromoFromCheckout() {
+            const code = document.getElementById('chkPromoInput').value.trim().toUpperCase();
+            const status = document.getElementById('chkPromoStatus');
+            status.classList.remove('hidden');
+            if (code === 'SAFA10') {
+                activeVoucher = { code: 'SAFA10', type: 'percent', value: 10 };
+                status.textContent = '✓ Voucher SAFA10 applied (10% Off)';
+                status.className = 'text-[11px] font-bold text-emerald-400';
+            } else if (code === 'B17FREE') {
+                activeVoucher = { code: 'B17FREE', type: 'freedelivery', value: 0 };
+                status.textContent = '✓ Voucher B17FREE applied (Free Delivery)';
+                status.className = 'text-[11px] font-bold text-emerald-400';
+            } else {
+                activeVoucher = null;
+                status.textContent = 'Invalid voucher code. Try SAFA10 or B17FREE.';
+                status.className = 'text-[11px] font-bold text-[#ff6b72]';
+            }
+            updateAllCartDisplays();
+        }
+
+        function submitFinalOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const title = document.getElementById('chkTitle').value;
+            const fullName = document.getElementById('chkFullName').value.trim();
+            const phone = document.getElementById('chkPhone').value.trim();
+            const altPhone = document.getElementById('chkAltPhone').value.trim();
+            const address = document.getElementById('chkAddress').value.trim();
+            const landmark = document.getElementById('chkLandmark').value.trim();
+            const email = document.getElementById('chkEmail').value.trim();
+            const instructions = document.getElementById('chkInstructions').value.trim();
+
+            const fin = getFinancialSummary();
+            const orderId = 'SAFA-' + Math.floor(1000 + Math.random() * 9000);
+
+            const orderObj = {
+                id: orderId,
+                customerName: `${title} ${fullName}`,
+                phone,
+                altPhone,
+                orderMode,
+                address: orderMode === 'Delivery'
+                    ? `${address}${landmark ? ' (Near ' + landmark + ')' : ''} — ${selectedZone.fullName}`
+                    : 'Pickup at Safa Café, Mumtaz Plaza, Block B, Multi Gardens B-17',
+                email,
+                instructions,
+                paymentMethod,
+                items: JSON.parse(JSON.stringify(cart)),
+                financials: fin,
+                status: 'PENDING', // 'PENDING' -> 'CONFIRMED'
+                isUnread: true,
+                createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            orders.unshift(orderObj);
+            lastCustomerOrderId = orderId;
+            localStorage.setItem(STORAGE_KEYS.LAST_CUSTOMER_ORDER_ID, orderId);
+            saveStoreData();
+
+            unreadOrderCount++;
+            playOrderChime();
+
+            cart = [];
+            activeVoucher = null;
+            document.getElementById('chkPromoInput').value = '';
+            document.getElementById('chkPromoStatus').classList.add('hidden');
+            document.getElementById('finalCheckoutForm').reset();
+
+            syncHeaderOrderSummaryButton(orderObj);
+            showStorefrontView();
+            openOrderSummaryModal(orderObj);
+        }
+
+        function openOrderSummaryModal(orderOverride = null) {
+            const targetOrder = orderOverride || orders.find(o => o.id === lastCustomerOrderId);
+            if (!targetOrder) return;
+
+            document.getElementById('sumOrderId').textContent = `#${targetOrder.id}`;
+            document.getElementById('sumMeta').textContent = `${targetOrder.orderMode} • ${targetOrder.address} • ${targetOrder.createdAt}`;
+            document.getElementById('sumPayTag').textContent = `${targetOrder.paymentMethod} (${targetOrder.paymentMethod === 'Card' ? '15%' : '5%'} GST)`;
+            document.getElementById('sumGrandTotal').textContent = `Rs. ${targetOrder.financials.grandTotal.toLocaleString()}`;
+
+            const badge = document.getElementById('sumStatusBadge');
+            const notice = document.getElementById('sumConfirmationNotice');
+            if (targetOrder.status === 'CONFIRMED') {
+                badge.textContent = '✓ Confirmed by Safa Café';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                notice.innerHTML = `<strong class="text-emerald-400">Order Confirmed!</strong> Safa Café (${SAFA_PHONE_DISPLAY}) has confirmed your ${targetOrder.orderMode.toLowerCase()} order #${targetOrder.id}.`;
+            } else {
+                badge.textContent = 'Order Received';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-500/20 text-[#f5b800] border border-amber-500/30';
+                notice.innerHTML = `Your order has been received by <strong class="text-white">Safa Café</strong> (${SAFA_PHONE_DISPLAY}). Once confirmed by staff, a live confirmation alert will appear on your screen.`;
+            }
+
+            document.getElementById('sumItemsList').innerHTML = targetOrder.items.map(i => `
+                <div class="flex justify-between">
+                    <span>${i.qty}x ${i.name} (${i.variantLabel})</span>
+                    <span class="font-bold text-white">Rs. ${(i.unitPrice * i.qty).toLocaleString()}</span>
+                </div>
+            `).join('');
+
+            const waMsg = encodeURIComponent(
+                `Assalam-o-Alaikum Safa Café, regarding Order #${targetOrder.id} (${targetOrder.orderMode}, Total Rs. ${targetOrder.financials.grandTotal}).`
+            );
+            document.getElementById('sumWhatsAppBtn').href = `https://wa.me/${SAFA_WHATSAPP}?text=${waMsg}`;
+
+            document.getElementById('orderSummaryModal').classList.remove('hidden');
+            document.getElementById('orderSummaryModal').classList.add('flex');
+        }
+
+        function closeOrderSummaryModal() {
+            document.getElementById('orderSummaryModal').classList.add('hidden');
+            document.getElementById('orderSummaryModal').classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 8. ADMIN PORTAL: CONFIRM ORDER + WHATSAPP + PRINT RECEIPT + FULL CRUD
+        // =========================================================================
+        function renderAdminPanel() {
+            const unreadOrders = orders.filter(o => o.isUnread);
+            const badge = document.getElementById('adminUnreadBadge');
+            const alertBanner = document.getElementById('adminLiveAlertBanner');
+
+            if (unreadOrders.length > 0) {
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-flex');
+                document.getElementById('adminUnreadCount').textContent = unreadOrders.length;
+
+                alertBanner.classList.remove('hidden');
+                document.getElementById('adminAlertDetail').textContent =
+                    `Order #${unreadOrders[0].id} (${unreadOrders[0].orderMode} • Rs. ${unreadOrders[0].financials.grandTotal.toLocaleString()}) — ${unreadOrders[0].customerName} (${unreadOrders[0].phone})`;
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-flex');
+                alertBanner.classList.add('hidden');
+            }
+
+            // Category chips & dropdowns
+            document.getElementById('adminCategoryCount').textContent = `${categories.length} Categories`;
+            document.getElementById('adminProdCategory').innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+            document.getElementById('adminCategoryChips').innerHTML = categories.map((c, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1b1f26] border border-[#262b34] text-xs font-bold text-slate-200">
+                    ${c.name}
+                    ${categories.length > 1 ? `<button type="button" onclick="adminDeleteCategory(${idx})" title="Remove category" class="text-slate-500 hover:text-[#ff6b72] font-black">&times;</button>` : ''}
+                </span>
+            `).join('');
+
+            // Received Orders List
+            document.getElementById('adminTotalOrdersPill').textContent = `${orders.length} Orders`;
+            const ordersBox = document.getElementById('adminOrdersContainer');
+            if (orders.length === 0) {
+                ordersBox.innerHTML = `<div class="p-6 rounded-2xl bg-[#14171c] border border-[#262b34] text-xs text-slate-400 text-center">No orders received yet. Place an order on the storefront to test confirmation, WhatsApp messaging, and receipt printing.</div>`;
+            } else {
+                ordersBox.innerHTML = orders.map((ord, idx) => {
+                    const isConfirmed = ord.status === 'CONFIRMED';
+                    const customerCleanPhone = (ord.phone || '').replace(/[^0-9]/g, '').replace(/^0/, '92');
+                    const confirmWaMessage = encodeURIComponent(
+                        `Assalam-o-Alaikum ${ord.customerName}, your Safa Café (${SAFA_PHONE_DISPLAY}) ${ord.orderMode} Order #${ord.id} (Total: Rs. ${ord.financials.grandTotal.toLocaleString()}) is CONFIRMED! Thank you for choosing Safa Café — Melt in Flavors.`
+                    );
+                    const waHref = customerCleanPhone
+                        ? `https://wa.me/${customerCleanPhone}?text=${confirmWaMessage}`
+                        : `https://wa.me/${SAFA_WHATSAPP}?text=${confirmWaMessage}`;
+
+                    return `
+                        <div class="p-4 rounded-2xl bg-[#14171c] border ${ord.isUnread ? 'border-[#d9232e] ring-2 ring-[#d9232e]/25' : isConfirmed ? 'border-emerald-500/40' : 'border-[#262b34]'} space-y-3 text-xs">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-display font-black text-sm text-[#f5b800]">#${ord.id}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${ord.orderMode === 'Pickup' ? 'bg-sky-500/20 text-sky-300' : 'bg-[#f5b800]/20 text-[#f5b800]'}">${ord.orderMode}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isConfirmed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${isConfirmed ? '✓ CONFIRMED' : 'NEW / PENDING'}</span>
+                                </div>
+                                <span class="text-slate-400">${ord.createdAt}</span>
+                            </div>
+
+                            <div class="text-white font-bold">${ord.customerName} • <span class="text-[#f5b800]">${ord.phone}</span></div>
+                            <p class="text-slate-400">${ord.address}</p>
+                            ${ord.instructions ? `<p class="text-[11px] text-amber-300/90">Note: ${ord.instructions}</p>` : ''}
+
+                            <div class="p-2.5 rounded-xl bg-[#0d0f12] border border-[#262b34] space-y-1 text-slate-300">
+                                ${ord.items.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name} <span class="text-slate-500">(${i.variantLabel})</span></span><span>Rs. ${(i.unitPrice * i.qty).toLocaleString()}</span></div>`).join('')}
+                                <div class="flex justify-between font-extrabold text-[#f5b800] pt-1.5 border-t border-[#262b34]">
+                                    <span>Grand Total (${ord.paymentMethod})</span>
+                                    <span>Rs. ${ord.financials.grandTotal.toLocaleString()}</span>
+                                </div>
+                            </div>
+
+                            <!-- Action Row: Confirm Order + WhatsApp Safa Café / Customer + Print Receipt -->
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button type="button" onclick="adminConfirmOrder(${idx})" class="flex-1 py-2 px-3 rounded-xl font-display font-extrabold text-xs transition ${isConfirmed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-[#f5b800] hover:bg-[#ffcc00] text-black'}">
+                                    ${isConfirmed ? '✓ Order Confirmed' : 'Confirm Order'}
+                                </button>
+
+                                <a href="${waHref}" target="_blank" rel="noopener" class="py-2 px-3 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366] text-emerald-300 hover:text-white border border-[#25D366]/40 font-extrabold text-xs transition">
+                                    WhatsApp
+                                </a>
+
+                                <button type="button" onclick="openPrintReceiptModal(${idx})" class="py-2 px-3 rounded-xl bg-[#1b1f26] hover:bg-slate-700 text-white border border-[#2f3642] font-extrabold text-xs transition">
+                                    🖨️ Print Receipt
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            renderAdminCatalogTable();
+        }
+
+        function acknowledgeOrderAlerts() {
+            orders.forEach(o => o.isUnread = false);
+            saveStoreData();
+            renderAdminPanel();
+        }
+
+        function adminConfirmOrder(idx) {
+            const ord = orders[idx];
+            if (!ord) return;
+            ord.status = 'CONFIRMED';
+            ord.isUnread = false;
+            saveStoreData();
+
+            // Broadcast confirmation signal so customer's website view/tab shows confirmation immediately
+            localStorage.setItem(STORAGE_KEYS.CONFIRMED_SIGNAL, JSON.stringify({
+                orderId: ord.id,
+                ts: Date.now()
+            }));
+
+            renderAdminPanel();
+            showToast(`Order #${ord.id} confirmed — Customer notified on website!`);
+        }
+
+        function openPrintReceiptModal(orderIdx) {
+            const ord = orders[orderIdx];
+            if (!ord) return;
+
+            document.getElementById('rcptOrderId').textContent = `#${ord.id}`;
+            document.getElementById('rcptTime').textContent = ord.createdAt;
+            document.getElementById('rcptMode').textContent = ord.orderMode;
+            document.getElementById('rcptStatus').textContent = ord.status;
+            document.getElementById('rcptCustomer').textContent = ord.customerName;
+            document.getElementById('rcptPhone').textContent = ord.phone;
+            document.getElementById('rcptAddressLine').textContent = ord.address;
+
+            document.getElementById('rcptItems').innerHTML = ord.items.map(i => `
+                <div class="flex justify-between">
+                    <span>${i.qty}x ${i.name} (${i.variantLabel})</span>
+                    <span>Rs. ${(i.unitPrice * i.qty).toLocaleString()}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('rcptSubtotal').textContent = `Rs. ${ord.financials.subtotal.toLocaleString()}`;
+            document.getElementById('rcptDiscount').textContent = `-Rs. ${ord.financials.discount.toLocaleString()}`;
+            document.getElementById('rcptTax').textContent = `Rs. ${ord.financials.tax.toLocaleString()}`;
+            document.getElementById('rcptDelivery').textContent = `Rs. ${ord.financials.deliveryFee.toLocaleString()}`;
+            document.getElementById('rcptTotal').textContent = `Rs. ${ord.financials.grandTotal.toLocaleString()}`;
+            document.getElementById('rcptPayment').textContent = ord.paymentMethod;
+
+            document.getElementById('printReceiptModal').classList.remove('hidden');
+            document.getElementById('printReceiptModal').classList.add('flex');
+        }
+
+        function closePrintReceiptModal() {
+            document.getElementById('printReceiptModal').classList.add('hidden');
+            document.getElementById('printReceiptModal').classList.remove('flex');
+        }
+
+        function adminAddCategory(e) {
+            e.preventDefault();
+            const name = document.getElementById('adminNewCatName').value.trim();
+            if (!name) return;
+            if (categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                showToast('Category already exists');
+                return;
+            }
+            const bannerTitle = document.getElementById('adminNewCatBanner').value.trim() || name.toUpperCase();
+            categories.push({
+                id: 'cat-' + Date.now(),
+                name,
+                bannerTitle,
+                bannerImg: defaultFoodImg
+            });
+            saveStoreData();
+            e.target.reset();
+            renderAdminPanel();
+            showToast(`Category "${name}" added`);
+        }
+
+        function adminDeleteCategory(idx) {
+            const removed = categories[idx];
+            categories.splice(idx, 1);
+            saveStoreData();
+            renderAdminPanel();
+            showToast(`Removed category "${removed.name}"`);
+        }
+
+        function handleNewProductFileUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                newProductUploadedDataUrl = ev.target.result;
+                document.getElementById('adminProdImgUrl').value = '';
+                document.getElementById('adminNewProdPreview').src = newProductUploadedDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleNewProductUrlInput(val) {
+            newProductUploadedDataUrl = '';
+            document.getElementById('adminNewProdPreview').src = val.trim() || defaultFoodImg;
+        }
+
+        function adminAddProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('adminProdName').value.trim();
+            const category = document.getElementById('adminProdCategory').value;
+            const price = parseInt(document.getElementById('adminProdPrice').value, 10);
+            const desc = document.getElementById('adminProdDesc').value.trim() || 'Freshly prepared at Safa Café B-17.';
+            const popular = document.getElementById('adminProdPopular').checked;
+            const urlVal = document.getElementById('adminProdImgUrl').value.trim();
+            const coverImg = newProductUploadedDataUrl || urlVal || defaultFoodImg;
+
+            products.unshift({
+                id: 'prod-' + Date.now(),
+                name,
+                category,
+                price,
+                popular,
+                inStock: true,
+                img: coverImg,
+                desc
+            });
+
+            saveStoreData();
+            newProductUploadedDataUrl = '';
+            e.target.reset();
+            document.getElementById('adminNewProdPreview').src = defaultFoodImg;
+            renderAdminPanel();
+            showToast(`Added "${name}" to ${category}`);
+        }
+
+        function renderAdminCatalogTable() {
+            const q = document.getElementById('adminCatalogSearch').value.trim().toLowerCase();
+            const list = products.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+            document.getElementById('adminCatalogCount').textContent = products.length;
+
+            document.getElementById('adminCatalogTable').innerHTML = list.map(p => `
+                <tr class="hover:bg-[#1b1f26]/60">
+                    <td class="p-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${p.img || defaultFoodImg}" alt="${p.name}" onerror="this.src='${defaultFoodImg}'" class="w-10 h-10 rounded-lg object-cover border border-[#262b34] shrink-0">
+                            <span class="font-bold text-white">${p.name} ${p.popular ? '<span class="text-[#f5b800]">★</span>' : ''}</span>
+                        </div>
+                    </td>
+                    <td class="p-2.5 text-slate-400">${p.category}</td>
+                    <td class="p-2.5">
+                        <input type="number" value="${p.price}" onchange="adminInlinePriceUpdate('${p.id}', this.value)" class="w-20 px-2 py-1 rounded-lg bg-[#0d0f12] border border-[#262b34] text-[#f5b800] font-extrabold">
+                    </td>
+                    <td class="p-2.5">
+                        <button type="button" onclick="adminToggleStock('${p.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${p.inStock ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#d9232e]/25 text-[#ff6b72]'}">
+                            ${p.inStock ? 'In Stock' : 'Sold Out'}
+                        </button>
+                    </td>
+                    <td class="p-2.5 text-right">
+                        <button type="button" onclick="openEditProductModal('${p.id}')" class="px-3 py-1 rounded-lg bg-[#1b1f26] hover:bg-[#f5b800] text-[#f5b800] hover:text-black border border-[#2f3642] font-extrabold text-[11px] transition">
+                            Edit / Pic
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function adminInlinePriceUpdate(id, val) {
+            const p = products.find(x => x.id === id);
+            const num = parseInt(val, 10);
+            if (p && num > 0) {
+                p.price = num;
+                if (p.variants && p.variants.length > 0) p.variants[0].price = num;
+                saveStoreData();
+                showToast(`Updated ${p.name} price to Rs. ${num}`);
+            }
+        }
+
+        function adminToggleStock(id) {
+            const p = products.find(x => x.id === id);
+            if (p) {
+                p.inStock = !p.inStock;
+                saveStoreData();
+                renderAdminCatalogTable();
+                showToast(`${p.name} marked ${p.inStock ? 'In Stock' : 'Sold Out'}`);
+            }
+        }
+
+        function openEditProductModal(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+
+            editProductUploadedDataUrl = '';
+            document.getElementById('editProdId').value = p.id;
+            document.getElementById('editProdName').value = p.name;
+            document.getElementById('editProdCategory').innerHTML = categories.map(c => `<option value="${c.name}" ${c.name === p.category ? 'selected' : ''}>${c.name}</option>`).join('');
+            document.getElementById('editProdPrice').value = p.price;
+            document.getElementById('editProdPopular').checked = Boolean(p.popular);
+            document.getElementById('editProdDesc').value = p.desc || '';
+            document.getElementById('editProdImgUrl').value = (p.img && !p.img.startsWith('data:')) ? p.img : '';
+            document.getElementById('editProdPreviewImg').src = p.img || defaultFoodImg;
+
+            document.getElementById('editProductModal').classList.remove('hidden');
+            document.getElementById('editProductModal').classList.add('flex');
+        }
+
+        function closeEditProductModal() {
+            document.getElementById('editProductModal').classList.add('hidden');
+            document.getElementById('editProductModal').classList.remove('flex');
+        }
+
+        function handleEditProductFileUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                editProductUploadedDataUrl = ev.target.result;
+                document.getElementById('editProdPreviewImg').src = editProductUploadedDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveEditedProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('editProdId').value;
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+
+            const nextPrice = parseInt(document.getElementById('editProdPrice').value, 10);
+            const urlVal = document.getElementById('editProdImgUrl').value.trim();
+
+            p.name = document.getElementById('editProdName').value.trim();
+            p.category = document.getElementById('editProdCategory').value;
+            p.price = nextPrice;
+            if (p.variants && p.variants.length > 0) p.variants[0].price = nextPrice;
+            p.popular = document.getElementById('editProdPopular').checked;
+            p.desc = document.getElementById('editProdDesc').value.trim();
+
+            if (editProductUploadedDataUrl) {
+                p.img = editProductUploadedDataUrl;
+            } else if (urlVal) {
+                p.img = urlVal;
+            }
+
+            saveStoreData();
+            closeEditProductModal();
+            renderAdminCatalogTable();
+            showToast(`Saved changes to "${p.name}"`);
+        }
+
+        function deleteEditedProduct() {
+            const id = document.getElementById('editProdId').value;
+            products = products.filter(x => x.id !== id);
+            saveStoreData();
+            closeEditProductModal();
+            renderAdminCatalogTable();
+            showToast('Product removed');
+        }
+
+        // =========================================================================
+        // 9. TOAST & INITIALIZATION
+        // =========================================================================
+        let toastTimeout = null;
+        function showToast(msg) {
+            const el = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = msg;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }, 2600);
+        }
+
+        document.getElementById('menuSearchInput').addEventListener('input', renderStorefrontMenu);
+        document.getElementById('adminCatalogSearch').addEventListener('input', renderAdminCatalogTable);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHeroBanner();
+            setInterval(nextHeroSlide, 6000);
+            syncOrderModeUI();
+            renderCategoryPills();
+            renderStorefrontMenu();
+            updateAllCartDisplays();
+            checkCustomerOrderConfirmation();
+
+            if (window.location.hash === '#admin-portal') {
+                openAdminGate();
+            }
+        });
+    </script>
+</body>
+</html>
